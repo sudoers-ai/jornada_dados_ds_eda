@@ -1,5 +1,7 @@
 # 🔎 Liga Sudoers — Análise Exploratória de Dados
 
+<!-- JORNADA_NOME: pendente -->
+
 > Parte da **Jornada de Dados**. A disciplina de modelagem
 > ([`jornada_dados_modelagem_ds`](https://github.com/sudoers-ai/jornada_dados_modelagem_ds))
 > transforma um Data Warehouse em tabelas para um modelo. **Aqui, antes de modelar
