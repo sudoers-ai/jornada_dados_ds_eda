@@ -21,3 +21,9 @@
 2. Corrija a consulta em `chamados/j3.sql`, salve, recrie e confira (`make conferir c=j3`).
 
 Não mexa na base `loja`: o problema está na consulta (os dados com erro ficam na base; a análise é que tem de filtrá-los).
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->

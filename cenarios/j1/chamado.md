@@ -21,3 +21,9 @@
 3. Corrija a consulta em `chamados/j1.sql`, salve, recrie (`make sql f=chamados/j1.sql`) e confira (`make conferir c=j1`).
 
 Não mexa na base `loja`: o problema está na consulta.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->

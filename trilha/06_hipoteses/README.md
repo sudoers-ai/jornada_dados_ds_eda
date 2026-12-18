@@ -14,9 +14,12 @@ A exploração não conclui: ela **levanta hipóteses** para a modelagem testar 
 
 Uma hipótese só vale com três coisas: **dado** (onde olhar), **recorte** (qual corte) e **indicador** (o que medir).
 
-> 📺 **Aulas do canal** (opcionais, assista antes). Do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w&list=PLG3GQy8QFLFg) (17 min) — de onde saem as variáveis candidatas
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Como identificar padrões nos dados (com exemplo)](https://www.youtube.com/shorts/lvsWUj6fK7Y) — corte rápido
+- [Aula 13 - Feature Engineering](https://www.youtube.com/watch?v=vG9AvjKCO5w)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

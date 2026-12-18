@@ -1,0 +1,77 @@
+# videos.yml - videos e cortes do curso de Análise Exploratória de Dados, por etapa e por chamado,
+# mais os cortes de apoio e as aulas para aprofundar. So ids: os titulos vem
+# SEMPRE do catalogo (verbatim). Nunca inventar id nem titulo.
+# Gere/confira com: python3 gerar_videos.py [--conferir]
+canal: "@TalkSudoers"
+catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+curso_readme: README.md
+etapas_glob: trilha/*/README.md
+chamados_path: cenarios/{c}/chamado.md
+
+# Videos por etapa. A chave e o nome da pasta da etapa. O corte rapido (quando o
+# canal tem um que case) vem primeiro, depois as aulas. As aulas que ja estavam
+# ligadas a mao foram mantidas. Etapa sem nada que case fica sem secao.
+etapas:
+  01_da_pergunta_ao_indicador:
+    - c2ND7kEgPBE
+    - lYmb30gK3DU
+    - hjhMhx9cqEM
+    - xxafVAQxHro
+  02_perfil_e_ausentes:
+    - vr0Ku2Bzgqg
+    - xj4fYhWtxAk
+  03_distribuicoes_e_extremos:
+    - rF3FS_5lBWg
+    - OQwU-hSo3kw
+    - FJBTYt93YR4
+  04_relacoes:
+    - --VqBkeOmCg
+    - gAdAnDHBcaA
+  05_segmentos_e_cestas:
+    - kQ7GWtphJyY
+  06_hipoteses:
+    - lvsWUj6fK7Y
+    - vG9AvjKCO5w
+  08_a_ia_sugeriu:
+    - KQkx6nQ5IAk
+    - kmfpmDpcOuY
+  09_notebook_reproduzivel:
+    - kWVAAT_fgEs
+
+# Um corte por chamado do Junior quando o canal tem um que case; p e s so com casamento claro.
+chamados:
+  j1:
+    - Hg0D4-jEIWA
+  j3:
+    - Hg0D4-jEIWA
+
+# Cortes de apoio, agrupados por tema.
+apoio_titulo: "## 🎬 Cortes de apoio"
+apoio_intro: "Cortes rápidos para explorar, enxergar e questionar os dados."
+apoio:
+  Explorar e enxergar os dados:
+    - c2ND7kEgPBE
+    - oSGeL1_u6aE
+    - lvsWUj6fK7Y
+    - rF3FS_5lBWg
+    - --VqBkeOmCg
+    - Ps6pYTzwkXc
+  Dados confiáveis e reproduzíveis:
+    - Hg0D4-jEIWA
+    - kWVAAT_fgEs
+  Vieses nos modelos:
+    - KQkx6nQ5IAk
+
+# Aulas mais longas, para quem quer ir alem da trilha (as que nao estao em nenhuma etapa).
+aprofundar_intro: "Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg) e do Curso de Python do canal que não ficaram em nenhuma etapa da trilha."
+aprofundar:
+  EDA na prática:
+    - YSgRP76UBq8
+    - gNVmpx-tSvg
+    - e3quRZ7mLQ8
+    - j9yq2QYYdpA
+  Pandas, para explorar:
+    - DMOymoucCLc
+    - K6NO40vcl_k
+    - 2H38IZA3jd8
+    - 9YFCfzlEEHc
