@@ -4,6 +4,7 @@
 # Gere/confira com: python3 gerar_videos.py [--conferir]
 canal: "@TalkSudoers"
 catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+catalogo_medium: ferramentas/familia/videos/medium_2026-12-18.tsv
 curso_readme: README.md
 etapas_glob: trilha/*/README.md
 chamados_path: cenarios/{c}/chamado.md
@@ -18,6 +19,7 @@ etapas:
     - hjhMhx9cqEM
     - xxafVAQxHro
   02_perfil_e_ausentes:
+    - Hg0D4-jEIWA
     - vr0Ku2Bzgqg
     - xj4fYhWtxAk
   03_distribuicoes_e_extremos:
@@ -75,3 +77,8 @@ aprofundar:
     - K6NO40vcl_k
     - 2H38IZA3jd8
     - 9YFCfzlEEHc
+
+# Artigos do Medium (só ids: o código no fim da URL, do catálogo do Medium). Crônicas da história dos dados.
+artigos_aprofundar:
+  A era da análise:
+    - 30b7c5f8585e
