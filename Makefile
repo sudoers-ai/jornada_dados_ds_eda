@@ -37,7 +37,7 @@ LIGA_CMD_MOMENTO   := $(DC) exec -T postgres psql -tAqX -U sudoers -d liga_sudoe
 LIGA_CMD_CONFERIR  := $(DC) exec -T jupyter python scripts/conferir_momento.py
 include liga.mk
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+.PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter psql sql conferir progresso gabarito refazer testar-trilha \
         cenario dica cenarios testar-cenarios \
         instalar atualizar restaurar-momento conferir-momento liga-momento-instalado \
@@ -154,7 +154,15 @@ testar-docs: ## (manutencao) confere os docs e a familia de imagens
 	@if [ -f checar_familia.py ]; then python3 checar_familia.py; else echo "  (checar_familia.py pendente: copie de comum/ com copiar_familia.sh)"; fi
 	@$(MAKE) --no-print-directory conferir-videos
 
-testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solucao, e os docs batem
+# Guarda: a prova publica apaga e refaz o seu trabalho (o schema achados do banco e chamados/) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz o schema achados do banco e chamados/."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados reprovam sem solucao, e os docs batem
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/reprova_vazio.py
 	@$(NO_JUPYTER) python tests/testar_cenarios.py
@@ -162,6 +170,7 @@ testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solu
 
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES: etapas e solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/das/solucoes" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
