@@ -153,13 +153,13 @@ testar-docs: ## (manutencao) confere os docs e a familia de imagens
 	@python3 tests/conferir_docs.py
 	@if [ -f checar_familia.py ]; then python3 checar_familia.py; else echo "  (checar_familia.py pendente: copie de comum/ com copiar_familia.sh)"; fi
 
-testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem solucao, e os docs batem
+testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solucao, e os docs batem
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/reprova_vazio.py
 	@$(NO_JUPYTER) python tests/testar_cenarios.py
 	@$(MAKE) testar-docs
 
-testar-com-solucao: ## (prova privada) aplica SOLUCOES: etapas e solucoes aprovam, erradas reprovam
+testar-com-solucao: subir ## (prova privada) aplica SOLUCOES: etapas e solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/das/solucoes" && exit 1)
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/testar_trilha.py
