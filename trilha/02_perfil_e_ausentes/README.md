@@ -14,10 +14,13 @@ Antes de explicar qualquer coisa, você precisa saber **em que confiar**. O perf
 
 Dado que falta nunca falta ao acaso: a idade some num padrão (um canal de compra). Descobrir o padrão é o que separa "preencher com a média" (errado) de tratar a ausência direito.
 
-> 📺 **Aulas do canal** (opcionais, assista antes). Do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg&list=PLG3GQy8QFLFg) (2 min) — o que perfilar em cada coluna
-> - [Imputação](https://www.youtube.com/watch?v=xj4fYhWtxAk&list=PLG3GQy8QFLFg) (13 min) — por que o jeito de tratar o que falta depende do padrão de ausência
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+- [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg)
+- [Aula 12 - Imputação](https://www.youtube.com/watch?v=xj4fYhWtxAk)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

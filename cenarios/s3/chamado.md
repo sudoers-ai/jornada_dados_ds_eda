@@ -1,6 +1,6 @@
 # O faturamento do mês atual despencou — reporto queda?
 
-**De:** Letícia, da Controladoria
+**De:** Rafaela, da Controladoria
 
 > No painel de faturamento mensal (a view `chamados.faturamento_mensal`) o **mês atual**
 > aparece despencando: vinha na casa dos milhões e caiu para uns R$ 120 mil. A diretoria

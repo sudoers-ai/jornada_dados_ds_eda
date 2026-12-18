@@ -14,11 +14,14 @@ A pergunta de negócio ("por que as devoluções subiram?") não dá para medir.
 
 Sem isso, toda análise vira opinião. Com isso, os dados decidem.
 
-> 📺 **Aulas do canal** (opcionais, assista antes). Do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg) (29 min) — onde a análise entra num projeto de dados
-> - [Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg) (3 min) — por que explorar é diferente de fazer um relatório
-> - [Análise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro&list=PLG3GQy8QFLFg) (11 min) — o que é a análise exploratória
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Análise de Dados  Explorando o Território Estratégico](https://www.youtube.com/shorts/c2ND7kEgPBE) — corte rápido
+- [Aula 07 - Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU)
+- [Aula 03 - Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM)
+- [Aula 06 - Analise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

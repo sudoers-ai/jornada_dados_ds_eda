@@ -14,9 +14,11 @@ A média geral esconde quem puxou a alta. Quebrar a devolução **por segmento**
 
 É esse segmento que explica a subida — e vira a principal pista para a modelagem.
 
-> 📺 **Aulas do canal** (opcionais, assista antes). Do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Modelagem não supervisionada](https://www.youtube.com/watch?v=kQ7GWtphJyY&list=PLG3GQy8QFLFg) (5 min) — agrupar clientes e itens em contexto exploratório
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 06 - Modelagem não supervisionada](https://www.youtube.com/watch?v=kQ7GWtphJyY)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

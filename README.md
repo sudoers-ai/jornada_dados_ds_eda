@@ -65,7 +65,7 @@ de modelar** — a parte que decide se o modelo vai funcionar na vida real.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~3 GB de RAM livres e ~2 GB de disco
+* [ ] ~4 GB de RAM livres e ~4 GB de disco
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter, pandas nem PostgreSQL.** Tudo roda em
@@ -105,16 +105,27 @@ cd jornada_dados_ds_eda
 make verificar
 ```
 
-### 3. Suba o ambiente
+### 3. Instale as imagens
+
+```bash
+make instalar
+```
+
+Baixa as imagens da família **2027.1** (uma vez só; na primeira vez pode levar alguns
+minutos). Elas são as mesmas em toda a Jornada.
+
+### 4. Suba o ambiente
 
 ```bash
 make subir
 ```
 
-Na primeira vez ele monta as imagens e **carrega a base** (menos de um minuto). No fim,
+Na primeira vez ele **carrega a base a partir do momento da Liga** — o retrato
+congelado do e-commerce (os mesmos 500 clientes, 200 produtos e 5.000 pedidos de
+toda a Jornada), que chega pronto na imagem de dados (menos de um minuto). No fim,
 abra o JupyterLab em **http://localhost:9222**.
 
-### 4. Veja onde você está
+### 5. Veja onde você está
 
 ```bash
 make status
@@ -122,7 +133,7 @@ make status
 
 As linhas numeradas são as etapas da trilha; a linha com ➡️ diz por onde continuar.
 
-### 5. Confira a etapa 0 (o ambiente)
+### 6. Confira a etapa 0 (o ambiente)
 
 ```bash
 make conferir e=0
@@ -184,15 +195,53 @@ achados (`achados`) e, quando você abre um chamado, o schema `chamados`. O que 
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-Vídeos do canal da Sudoers, opcionais, do
-[Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg).
-Cada etapa da trilha indica os seus; aqui, os de visão geral:
+Cortes rápidos para explorar, enxergar e questionar os dados.
 
-- [Análise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro&list=PLG3GQy8QFLFg) (11 min) — o que é a análise exploratória
-- [Fazendo EDA no Titanic](https://www.youtube.com/watch?v=YSgRP76UBq8&list=PLG3GQy8QFLFg) (12 min) — uma EDA completa, de ponta a ponta
-- [Pandas: manipulação e visualização de dados](https://www.youtube.com/watch?v=DMOymoucCLc&list=PLD3-a_5KsN3kGMyVbxtoaioFqmJd4mgHP) (25 min) — se o pandas ainda não é natural para você
+**Explorar e enxergar os dados**
+
+- [Análise de Dados  Explorando o Território Estratégico](https://www.youtube.com/shorts/c2ND7kEgPBE)
+- [Exploração  Do Desconhecido à Interpretação](https://www.youtube.com/shorts/oSGeL1_u6aE)
+- [Como identificar padrões nos dados (com exemplo)](https://www.youtube.com/shorts/lvsWUj6fK7Y)
+- [House Prices: entendendo a distribuição dos dados](https://www.youtube.com/shorts/rF3FS_5lBWg)
+- [Correlação: quanto mais próximo de 1, mais forte](https://www.youtube.com/shorts/--VqBkeOmCg)
+- [Relatórios ou Dashboards  A Verdade Sobre Dados!](https://www.youtube.com/shorts/Ps6pYTzwkXc)
+
+**Dados confiáveis e reproduzíveis**
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA)
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs)
+
+**Vieses nos modelos**
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg) e do Curso de Python do canal que não ficaram em nenhuma etapa da trilha.
+
+**EDA na prática**
+
+- [Aula 09 - Fazendo EDA no Tintanic (Classificação)](https://www.youtube.com/watch?v=YSgRP76UBq8)
+- [Aula 14 - Fazendo EDA Avançado no Tintanic (Classificação)](https://www.youtube.com/watch?v=gNVmpx-tSvg)
+- [Aula 10 - Fazendo EDA Kaggle (parte 1) - Regressão (opcional)](https://www.youtube.com/watch?v=e3quRZ7mLQ8)
+- [Aula 11 - Fazendo EDA Kaggle (parte 2) - Regressão (opcional)](https://www.youtube.com/watch?v=j9yq2QYYdpA)
+
+**Pandas, para explorar**
+
+- [Python (1.26) - Introdução, manipulação e visualização de dados no Pandas](https://www.youtube.com/watch?v=DMOymoucCLc)
+- [Python (1.27) - Introdução, manipulação e visualização de Dados no Pandas - Parte 2](https://www.youtube.com/watch?v=K6NO40vcl_k)
+- [Python (1.28) - Introdução, manipulação e visualização de Dados no Pandas - Parte 3](https://www.youtube.com/watch?v=2H38IZA3jd8)
+- [Python (1.29) - Introdução, manipulação e visualização de Dados no Pandas - Parte 4](https://www.youtube.com/watch?v=9YFCfzlEEHc)
+
+**A era da análise**
+
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos: isso ajuda e incentiva o nosso trabalho.
 

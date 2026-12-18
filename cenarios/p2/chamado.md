@@ -1,6 +1,6 @@
 # O ticket "típico" de Eletronicos parece alto demais
 
-**De:** Camila, de Finanças
+**De:** Rafaela, da Controladoria
 
 > Montei a view `chamados.ticket_tipico` com o valor médio do pedido por categoria, para
 > dizer quanto gasta o cliente típico de cada uma. Mas o de **Eletronicos** (e o de Móveis)

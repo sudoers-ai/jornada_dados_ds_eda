@@ -14,10 +14,13 @@ Um histograma mostra valores extremos, mas não diz se são **erro** (impossíve
 
 Quem decide é a regra de negócio, não o gráfico: valor negativo é erro; um móvel de R$ 8.000 é raridade.
 
-> 📺 **Aulas do canal** (opcionais, assista antes). Do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw&list=PLG3GQy8QFLFg) (8 min) — como ler a distribuição de uma coluna
-> - [O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4&list=PLG3GQy8QFLFg) (10 min) — extremo nem sempre é erro
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [House Prices: entendendo a distribuição dos dados](https://www.youtube.com/shorts/rF3FS_5lBWg) — corte rápido
+- [Aula 05 - Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
+- [Aula 07 - O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

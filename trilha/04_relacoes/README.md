@@ -14,9 +14,12 @@ A correlação de Pearson só vê a relação **linear**. Duas variáveis podem 
 
 A devolução cai e sobe conforme o valor: é uma relação em U, invisível para a correlação.
 
-> 📺 **Aulas do canal** (opcionais, assista antes). Do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Correlação: relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg) (8 min) — o que a correlação mede — e o que ela não vê
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Correlação: quanto mais próximo de 1, mais forte](https://www.youtube.com/shorts/--VqBkeOmCg) — corte rápido
+- [Aula 06 - Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

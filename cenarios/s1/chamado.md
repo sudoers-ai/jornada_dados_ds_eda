@@ -1,6 +1,6 @@
 # Cada diretor tem uma causa para as devoluções
 
-**De:** Helena, da Diretoria
+**De:** Teresa, diretora de Operações
 
 > As devoluções subiram nos últimos 45 dias e cada diretor chegou com uma teoria: um diz que
 > é a **transportadora** (a Barato Fretes); outro, que é o **app novo** (os clientes que ele

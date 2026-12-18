@@ -14,9 +14,12 @@ Uma ferramenta de IA leu a base e "achou" quatro padrões (em [`ia/sugestoes.md`
 
 Seu trabalho é **rejeitar com número**: o valor que derruba a sugestão falsa, não um "parece que não".
 
-> 📺 **Aulas do canal** (opcionais, assista antes). Do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Viés e responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY&list=PLG3GQy8QFLFg) (13 min) — como um padrão falso engana quem não confere
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk) — corte rápido
+- [Aula 12 - Viés e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

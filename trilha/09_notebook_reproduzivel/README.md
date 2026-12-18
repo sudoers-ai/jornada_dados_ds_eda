@@ -43,6 +43,12 @@ O que observar pelo caminho:
 | 9.2 | a taxa geral igual à da etapa 1 |
 | 9.3 | o placar completo |
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs) — corte rápido
+<!-- videos:fim -->
+
 ## ✅ Como saber que deu certo
 
 Você terminou quando consegue responder, sem olhar:

@@ -23,9 +23,25 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_POSTGRES PORTA_JUPYTER
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+# Familia de imagens (2027.1) e momento de dados. Fonte da verdade: liga.versao.
+# A peca comum liga.mk cuida do .liga.lock e dos alvos de familia/momento:
+# instalar, atualizar, restaurar-momento, conferir-momento, liga-momento-instalado.
+# Ganchos (antes do include): o banco carregado e o postgres; o nome do momento
+# fica em liga.momento (gravado pela carga) e a conferencia roda no jupyter.
+LIGA_SERVICO_BANCO := postgres
+LIGA_SERVICO_DADOS := liga-dados
+LIGA_VOLUME_BANCO  := pgdata
+LIGA_DB_USER       := sudoers
+LIGA_DB_NAME       := liga_sudoers_dw
+LIGA_CMD_MOMENTO   := $(DC) exec -T postgres psql -tAqX -U sudoers -d liga_sudoers_dw -c "SELECT momento FROM liga.momento LIMIT 1"
+LIGA_CMD_CONFERIR  := $(DC) exec -T jupyter python scripts/conferir_momento.py
+include liga.mk
+
+.PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter psql sql conferir progresso gabarito refazer testar-trilha \
-        cenario dica cenarios testar-cenarios
+        cenario dica cenarios testar-cenarios \
+        instalar atualizar restaurar-momento conferir-momento liga-momento-instalado \
+        testar-docs testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -44,8 +60,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o banco e o JupyterLab, e carrega a base na primeira vez
-	$(DC) up -d --build
+subir:       ## sobe o banco e o JupyterLab, e carrega a base do momento na primeira vez
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
@@ -131,3 +147,41 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+# ------------------------------------------------- familia de imagens / provas (unificacao)
+testar-docs: ## (manutencao) confere os docs e a familia de imagens
+	@python3 tests/conferir_docs.py
+	@if [ -f checar_familia.py ]; then python3 checar_familia.py; else echo "  (checar_familia.py pendente: copie de comum/ com copiar_familia.sh)"; fi
+	@$(MAKE) --no-print-directory conferir-videos
+
+# Guarda: a prova publica apaga e refaz o seu trabalho (o schema achados do banco e chamados/) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz o schema achados do banco e chamados/."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados reprovam sem solucao, e os docs batem
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/reprova_vazio.py
+	@$(NO_JUPYTER) python tests/testar_cenarios.py
+	@$(MAKE) testar-docs
+
+testar-com-solucao: subir ## (prova privada) aplica SOLUCOES: etapas e solucoes aprovam, erradas reprovam
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/das/solucoes" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
+
+# restaurar-momento no ds_eda: a carga nao e initdb (precisa do jupyter para o
+# ETL e as extensoes), entao o alvo do liga.mk - que so recria o banco - e
+# complementado aqui para recarregar a base inteira do momento.
+restaurar-momento:   # (ds_eda) recarrega a base do momento pelo jupyter (ETL + extensoes); descricao em liga.mk
+	@if [ "$(SIM)" != "1" ]; then 	  echo "  Isto APAGA o banco e recarrega o momento $(MOMENTO)."; 	  printf "  Para confirmar, digite SIM: "; read r; 	  [ "$$r" = "SIM" ] || { echo "  Cancelado."; exit 1; }; 	fi
+	@$(DC) up -d
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh --limpar
+	@echo "  Momento $(MOMENTO) recarregado."

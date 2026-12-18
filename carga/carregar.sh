@@ -58,6 +58,16 @@ echo -e "  5/5 base de analise: o extrato loja.pedidos"
 $DW -f carga/eda/50_loja.sql > /dev/null
 $DW -c "CREATE SCHEMA IF NOT EXISTS achados;"
 
+# registra o momento carregado (o liga.mk le isto em conferir-momento)
+MOM_NOME="${MOMENTO:-}"
+if [ -z "$MOM_NOME" ]; then
+  j=$(ls /momento/*/MOMENTO.json 2>/dev/null | head -1 || true)
+  [ -n "$j" ] && MOM_NOME=$(basename "$(dirname "$j")")
+fi
+$DW -c "CREATE SCHEMA IF NOT EXISTS liga;
+        CREATE TABLE IF NOT EXISTS liga.momento (momento text PRIMARY KEY);
+        INSERT INTO liga.momento (momento) VALUES ('${MOM_NOME}') ON CONFLICT DO NOTHING;"
+
 echo
 $DW -c "SELECT (SELECT count(*) FROM loja.pedidos)                               AS pedidos,
                (SELECT count(*) FROM loja.pedidos WHERE idade IS NULL)           AS sem_idade,

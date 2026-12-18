@@ -1,6 +1,6 @@
 # O ticket médio deu negativo numa categoria
 
-**De:** Camila, de Finanças
+**De:** Rafaela, da Controladoria
 
 > Preciso do **ticket médio (valor médio do pedido) por categoria** para o fechamento.
 > Fiz a view `chamados.ticket_medio`, mas apareceu categoria com **ticket negativo** e
@@ -21,3 +21,11 @@
 2. Corrija a consulta em `chamados/j3.sql`, salve, recrie e confira (`make conferir c=j3`).
 
 Não mexa na base `loja`: o problema está na consulta (os dados com erro ficam na base; a análise é que tem de filtrá-los).
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->
