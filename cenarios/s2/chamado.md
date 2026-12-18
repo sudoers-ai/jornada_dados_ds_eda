@@ -1,6 +1,6 @@
 # Vamos sinalizar os clientes que mais devolvem?
 
-**De:** Rodrigo, da Prevenção
+**De:** Marta, da Prevenção a Fraude
 
 > Puxei a devolução por cliente na view `chamados.cliente_devolucao` e tem gente com **taxa
 > altíssima**, 40% ou mais. A ideia é sinalizar os piores para o atendimento ficar de olho.

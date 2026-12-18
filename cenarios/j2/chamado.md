@@ -1,6 +1,6 @@
 # A taxa de devolução por categoria não fecha
 
-**De:** Rafael, de Operações
+**De:** Paulo, da Logística
 
 > Montei a view `chamados.devolucao_categoria` para ver a **taxa de devolução (%) por
 > categoria** e levar para a reunião. Mas os números vieram estranhos: algumas categorias

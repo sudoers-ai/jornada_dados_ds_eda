@@ -65,7 +65,7 @@ de modelar** — a parte que decide se o modelo vai funcionar na vida real.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~3 GB de RAM livres e ~2 GB de disco
+* [ ] ~4 GB de RAM livres e ~4 GB de disco
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter, pandas nem PostgreSQL.** Tudo roda em
@@ -105,16 +105,25 @@ cd jornada_dados_ds_eda
 make verificar
 ```
 
-### 3. Suba o ambiente
+### 3. Instale as imagens
+
+```bash
+make instalar
+```
+
+Baixa as imagens da família **2027.1** (uma vez só; na primeira vez pode levar alguns
+minutos). Elas são as mesmas em toda a Jornada.
+
+### 4. Suba o ambiente
 
 ```bash
 make subir
 ```
 
-Na primeira vez ele monta as imagens e **carrega a base** (menos de um minuto). No fim,
+Na primeira vez ele **carrega a base** (menos de um minuto). No fim,
 abra o JupyterLab em **http://localhost:9222**.
 
-### 4. Veja onde você está
+### 5. Veja onde você está
 
 ```bash
 make status
@@ -122,7 +131,7 @@ make status
 
 As linhas numeradas são as etapas da trilha; a linha com ➡️ diz por onde continuar.
 
-### 5. Confira a etapa 0 (o ambiente)
+### 6. Confira a etapa 0 (o ambiente)
 
 ```bash
 make conferir e=0

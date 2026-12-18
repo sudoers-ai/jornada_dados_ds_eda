@@ -1,6 +1,6 @@
 # O ticket médio deu negativo numa categoria
 
-**De:** Camila, de Finanças
+**De:** Rafaela, da Controladoria
 
 > Preciso do **ticket médio (valor médio do pedido) por categoria** para o fechamento.
 > Fiz a view `chamados.ticket_medio`, mas apareceu categoria com **ticket negativo** e

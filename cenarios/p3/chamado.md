@@ -1,6 +1,6 @@
 # O valor do pedido não tem nada a ver com a devolução?
 
-**De:** Rafael, de Operações
+**De:** Paulo, da Logística
 
 > Queria saber se pedido mais caro devolve mais, para calibrar a conferência na expedição.
 > Montei a view `chamados.devolucao_por_valor` cortando os pedidos em dois (abaixo e acima

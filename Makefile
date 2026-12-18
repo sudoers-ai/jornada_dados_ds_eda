@@ -23,9 +23,18 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_POSTGRES PORTA_JUPYTER
 
+# Familia de imagens (2027.1) e momento de dados. Fonte da verdade: liga.versao.
+# A peca comum liga.mk (quando copiada) cuida do .liga.lock e dos alvos
+# instalar/atualizar/restaurar-momento/conferir-momento/liga-momento-instalado.
+-include liga.versao
+export FAMILIA MOMENTO
+-include liga.mk
+
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter psql sql conferir progresso gabarito refazer testar-trilha \
-        cenario dica cenarios testar-cenarios
+        cenario dica cenarios testar-cenarios \
+        instalar atualizar restaurar-momento conferir-momento liga-momento-instalado \
+        testar-docs testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -131,3 +140,32 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+# ------------------------------------------------- familia de imagens / provas (unificacao)
+testar-docs: ## (manutencao) confere os docs e a familia de imagens
+	@python3 tests/conferir_docs.py
+	@if [ -f checar_familia.py ]; then python3 checar_familia.py; else echo "  (checar_familia.py pendente: copie de comum/ com copiar_familia.sh)"; fi
+
+testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem solucao, e os docs batem
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/reprova_vazio.py
+	@$(NO_JUPYTER) python tests/testar_cenarios.py
+	@$(MAKE) testar-docs
+
+testar-com-solucao: ## (prova privada) aplica SOLUCOES: etapas e solucoes aprovam, erradas reprovam
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/das/solucoes" && exit 1)
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
+	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
+
+# Ponte ate a peca comum liga.mk ser copiada (copiar_familia.sh). Quando liga.mk
+# existir, ele define estes alvos e este bloco e ignorado.
+ifeq ($(wildcard liga.mk),)
+instalar: ## baixa as imagens da familia 2027.1 (uma vez)
+	$(DC) pull
+
+atualizar restaurar-momento conferir-momento liga-momento-instalado:
+	@echo "  Este alvo vem de liga.mk (peca comum da unificacao), ainda nao copiado neste curso."
+	@echo "  Rode comum/copiar_familia.sh aqui quando a peca estiver pronta no ramo unif/comum."
+endif

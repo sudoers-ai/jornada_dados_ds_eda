@@ -1,6 +1,6 @@
 # As vendas caíram mesmo em agosto?
 
-**De:** André, do Comercial
+**De:** Eduardo, da Diretoria Comercial
 
 > Puxei as vendas de **Eletronicos** mês a mês na view `chamados.vendas_eletronicos`, e o
 > número vem **caindo**, com **agosto no fundo do poço**. A diretoria já fala em encolher a

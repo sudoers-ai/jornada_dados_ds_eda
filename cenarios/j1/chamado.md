@@ -1,6 +1,6 @@
 # Metade das idades está vazia
 
-**De:** Bianca, do BI
+**De:** Bianca, de Dados & BI
 
 > Oi! Puxei a **idade média** dos nossos clientes pela view `chamados.idade_media` para um
 > slide, e deu um número baixíssimo, tipo gente de 20 e poucos anos — não bate com nada.

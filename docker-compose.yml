@@ -12,7 +12,7 @@ name: jornada_dados_ds_eda
 services:
 
   postgres:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: ds_eda_postgres
     environment:
       TZ: America/Sao_Paulo
@@ -32,9 +32,11 @@ services:
     networks: [eda_net]
 
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_ds_eda/jupyter
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: ds_eda_jupyter
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--IdentityProvider.token=", "--ServerApp.password=",
+              "--ServerApp.root_dir=/app", "--LabApp.default_url=/lab/tree/notebooks"]
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:
