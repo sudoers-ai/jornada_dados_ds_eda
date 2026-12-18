@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Conte as linhas: `SELECT count(*) FROM loja.pedidos;` e `SELECT count(*) FROM loja.itens;`. A de itens é bem maior. Agora pense: a sua view agrupa a partir de qual das duas?

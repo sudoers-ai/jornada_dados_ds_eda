@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** A categoria do pedido já está em `loja.pedidos` (coluna `categoria`): não precisa do JOIN com `loja.itens`. Agrupe direto por `loja.pedidos.categoria`, mantendo **uma linha por pedido**. Depois: `make sql f=chamados/j2.sql` e `make conferir c=j2`.

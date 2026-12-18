@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** `COALESCE(idade, 0)` transforma quem não tem idade em "pessoa de 0 ano", e isso derruba a média. E `count(*)` conta todo mundo, não só quem tem idade. Os dois erros empurram o resultado para baixo.

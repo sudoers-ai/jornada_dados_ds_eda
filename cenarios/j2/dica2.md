@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O JOIN com `loja.itens` multiplica cada pedido pelo número de itens. Um pedido de 4 itens entra 4 vezes no `avg`, então categorias com pedidos "grandes" ficam com taxa distorcida. O grão virou o item.

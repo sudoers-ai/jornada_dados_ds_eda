@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Rode `SELECT idade FROM loja.pedidos WHERE idade IS NULL LIMIT 5;` e veja quantas são nulas: `SELECT count(*), count(idade) FROM loja.pedidos;`. A diferença entre as duas contagens é a sua pista.

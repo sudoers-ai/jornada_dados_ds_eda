@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Acrescente ao `WHERE` o filtro dos valores válidos: `AND valor_total > 0 AND valor_total <= 1000000`. Os erros continuam na base (não é você quem a corrige), mas a **análise** passa a ignorá-los. Depois: `make sql f=chamados/j3.sql` e `make conferir c=j3`.

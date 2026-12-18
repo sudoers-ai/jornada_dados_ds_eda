@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Rode `SELECT min(valor_total), max(valor_total) FROM loja.pedidos;`. O mínimo negativo e o máximo gigante são os erros que estão entrando na média.

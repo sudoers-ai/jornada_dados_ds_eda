@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Use `avg(idade)` (o AVG já ignora nulos) e `count(idade)` (que conta só os não nulos) no percentual: `round(100.0*count(idade)/count(*),1)`. Depois: `make sql f=chamados/j1.sql` e `make conferir c=j1`.

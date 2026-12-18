@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** Alguns pedidos têm `valor_total` negativo (erro de digitação) e outros um valor absurdo (acima de um milhão). Dentro do `avg`, eles puxam o ticket de algumas categorias para baixo (ou para cima) de forma absurda.
