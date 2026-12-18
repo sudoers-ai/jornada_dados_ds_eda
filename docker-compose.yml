@@ -1,6 +1,8 @@
 # ==========================================================================
 # Liga Sudoers - Analise Exploratoria de Dados (EDA)
 #
+#   liga-dados o MOMENTO congelado da Liga (o universo v1): entrega os dados
+#              num volume e encerra. A base e carregada DELE, nao regerada.
 #   postgres   o Data Warehouse e a base de analise (schema loja)
 #   jupyter    JupyterLab com pandas e matplotlib: onde voce explora
 #
@@ -10,6 +12,17 @@
 name: jornada_dados_ds_eda
 
 services:
+
+  # servico SO de dados: entrega o MOMENTO congelado da Liga (o universo v1)
+  # num volume nomeado e encerra. A base e carregada DELE, nao regerada.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: ds_eda_dados
+    # popula o volume 'momento' com o conteudo da imagem e encerra
+    command: ["true"]
+    volumes:
+      - momento:/momento
+    networks: [eda_net]
 
   postgres:
     image: pgvector/pgvector:pg16
@@ -46,14 +59,19 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers_dw
       PYTHONPATH: /app
+      MOMENTO: ${MOMENTO}
+      LIGA_MOMENTO_DIR: /momento
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9222}:8888"
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
     depends_on:
       postgres:
         condition: service_healthy
+      liga-dados:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
@@ -67,3 +85,4 @@ networks:
 
 volumes:
   pgdata:
+  momento:

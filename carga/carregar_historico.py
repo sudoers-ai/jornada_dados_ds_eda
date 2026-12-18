@@ -20,7 +20,23 @@ sys.path.insert(0, RAIZ)
 
 from gerador import extensao_modelagem as ext_mod           # noqa: E402
 from gerador.liga_sudoers_gen import gerar_universo         # noqa: E402
+from gerador.momento import carregar_universo, dir_do_momento  # noqa: E402
 from gerador.ruido_ds import aplicar_ruido                  # noqa: E402
+
+
+def universo_do_momento():
+    """Le o universo canonico do MOMENTO congelado (volume /momento), entregue
+    pela imagem liga-dados. Se o momento nao estiver montado (ambiente de
+    desenvolvimento sem o volume), cai para gerar_universo() - que e byte a
+    byte o mesmo gerador do momento (md5 c3dfeabc), entao os numeros nao mudam.
+    """
+    try:
+        mom = dir_do_momento()
+    except FileNotFoundError:
+        print("     (momento nao montado em /momento; usando o gerador canonico)")
+        return gerar_universo()
+    print("     momento: %s" % os.path.basename(mom))
+    return carregar_universo(mom)
 
 
 def copiar(cur, tabela, colunas, linhas):
@@ -103,7 +119,7 @@ def main():
     conn = psycopg2.connect(host=os.getenv("PGHOST", "postgres"), dbname="liga_sudoers",
                             user="sudoers", password="password")
     cur = conn.cursor()
-    u = gerar_universo()
+    u = universo_do_momento()      # a base canonica vem do momento congelado
     ruido = aplicar_ruido(u)       # o que torna o problema realista (veja gerador/ruido_ds.py)
     gravado = carregar(cur, u, ext_mod.estender(u))
     conn.commit()

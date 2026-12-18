@@ -120,7 +120,9 @@ minutos). Elas são as mesmas em toda a Jornada.
 make subir
 ```
 
-Na primeira vez ele **carrega a base** (menos de um minuto). No fim,
+Na primeira vez ele **carrega a base a partir do momento da Liga** — o retrato
+congelado do e-commerce (os mesmos 500 clientes, 200 produtos e 5.000 pedidos de
+toda a Jornada), que chega pronto na imagem de dados (menos de um minuto). No fim,
 abra o JupyterLab em **http://localhost:9222**.
 
 ### 5. Veja onde você está

@@ -24,11 +24,18 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 export PORTA_POSTGRES PORTA_JUPYTER
 
 # Familia de imagens (2027.1) e momento de dados. Fonte da verdade: liga.versao.
-# A peca comum liga.mk (quando copiada) cuida do .liga.lock e dos alvos
-# instalar/atualizar/restaurar-momento/conferir-momento/liga-momento-instalado.
--include liga.versao
-export FAMILIA MOMENTO
--include liga.mk
+# A peca comum liga.mk cuida do .liga.lock e dos alvos de familia/momento:
+# instalar, atualizar, restaurar-momento, conferir-momento, liga-momento-instalado.
+# Ganchos (antes do include): o banco carregado e o postgres; o nome do momento
+# fica em liga.momento (gravado pela carga) e a conferencia roda no jupyter.
+LIGA_SERVICO_BANCO := postgres
+LIGA_SERVICO_DADOS := liga-dados
+LIGA_VOLUME_BANCO  := pgdata
+LIGA_DB_USER       := sudoers
+LIGA_DB_NAME       := liga_sudoers_dw
+LIGA_CMD_MOMENTO   := $(DC) exec -T postgres psql -tAqX -U sudoers -d liga_sudoers_dw -c "SELECT momento FROM liga.momento LIMIT 1"
+LIGA_CMD_CONFERIR  := $(DC) exec -T jupyter python scripts/conferir_momento.py
+include liga.mk
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter psql sql conferir progresso gabarito refazer testar-trilha \
@@ -53,8 +60,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o banco e o JupyterLab, e carrega a base na primeira vez
-	$(DC) up -d --build
+subir:       ## sobe o banco e o JupyterLab, e carrega a base do momento na primeira vez
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
@@ -159,13 +166,12 @@ testar-com-solucao: ## (prova privada) aplica SOLUCOES: etapas e solucoes aprova
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
 
-# Ponte ate a peca comum liga.mk ser copiada (copiar_familia.sh). Quando liga.mk
-# existir, ele define estes alvos e este bloco e ignorado.
-ifeq ($(wildcard liga.mk),)
-instalar: ## baixa as imagens da familia 2027.1 (uma vez)
-	$(DC) pull
-
-atualizar restaurar-momento conferir-momento liga-momento-instalado:
-	@echo "  Este alvo vem de liga.mk (peca comum da unificacao), ainda nao copiado neste curso."
-	@echo "  Rode comum/copiar_familia.sh aqui quando a peca estiver pronta no ramo unif/comum."
-endif
+# restaurar-momento no ds_eda: a carga nao e initdb (precisa do jupyter para o
+# ETL e as extensoes), entao o alvo do liga.mk - que so recria o banco - e
+# complementado aqui para recarregar a base inteira do momento.
+restaurar-momento:   # (ds_eda) recarrega a base do momento pelo jupyter (ETL + extensoes); descricao em liga.mk
+	@if [ "$(SIM)" != "1" ]; then 	  echo "  Isto APAGA o banco e recarrega o momento $(MOMENTO)."; 	  printf "  Para confirmar, digite SIM: "; read r; 	  [ "$$r" = "SIM" ] || { echo "  Cancelado."; exit 1; }; 	fi
+	@$(DC) up -d
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh --limpar
+	@echo "  Momento $(MOMENTO) recarregado."
