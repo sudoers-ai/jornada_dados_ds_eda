@@ -59,6 +59,11 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers_dw
       PYTHONPATH: /app
+      # HOME gravavel: no runner (e em Linux com UID != 1000) o jupyter roda com
+      # o UID do checkout e /home/liga (dono 1000) nao e gravavel; sem isto o
+      # JupyterLab nao cria ~/.local/share/jupyter/runtime e nunca fica healthy
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
       MOMENTO: ${MOMENTO}
       LIGA_MOMENTO_DIR: /momento
     ports:
