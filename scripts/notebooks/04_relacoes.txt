@@ -1,0 +1,47 @@
+=== md
+# Etapa 4 — Relações entre variáveis
+
+> **Trilha:** 1 · 2 · 3 · **4** · 5 · 6 · 7 · 8 · 9 — roteiro em `trilha/04_relacoes/README.md`
+
+A correlação de Pearson mede só a relação **linear**. Esta etapa mostra uma armadilha:
+duas variáveis podem ter correlação quase zero e, ainda assim, estarem fortemente
+relacionadas — só que **em curva**.
+=== code
+import pandas as pd
+import matplotlib
+from liga import sql, registrar, conferir
+=== md
+## 4.1 Valor x devolução: a correlação linear
+
+Tiramos os erros da etapa 3 antes de medir.
+=== code
+df = sql("SELECT valor_total, devolvido FROM loja.pedidos WHERE valor_total > 0 AND valor_total <= 1000000")
+df["valor_total"] = df["valor_total"].astype(float)
+df["dev"] = df["devolvido"].astype(int)
+corr = df["valor_total"].corr(df["dev"])
+round(corr, 3)
+=== md
+Perto de zero. Um olhar apressado concluiria: "o valor não tem nada a ver com a
+devolução". Errado. Vamos **binar** o valor e olhar a taxa por faixa.
+=== code
+faixa = pd.cut(df["valor_total"], bins=[0, 10000, 40000, 10**12], right=False,
+               labels=["baixo", "medio", "alto"])
+taxa_por_faixa = df.assign(faixa=faixa).groupby("faixa", observed=True)["dev"].mean().mul(100).round(1)
+taxa_por_faixa.to_frame("% devolução")
+=== code
+taxa_por_faixa.plot(kind="bar", title="% de devolução por faixa de valor", rot=0,
+                    legend=False, figsize=(5, 3));
+=== md
+> **Sua vez.** A relação é em **U**: pedidos muito baratos e muito caros devolvem mais; o
+> **meio** é o fundo do poço. A correlação linear não via isso. Qual faixa devolve **menos**?
+
+Grave se a correlação linear é fraca e qual faixa devolve menos:
+=== code
+bin_menor = str(taxa_por_faixa.idxmin())
+registrar(4, corr_fraca=bool(abs(corr) < 0.08), bin_menor_devolucao=bin_menor)
+=== code
+conferir(4)
+=== md
+✅ **Etapa 4 concluída.** Você viu uma relação não linear que a correlação escondia.
+
+➡️ Continue em **`05_segmentos_e_cestas.ipynb`**.

@@ -1,0 +1,67 @@
+# ==========================================================================
+# Liga Sudoers - Analise Exploratoria de Dados (EDA)
+#
+#   postgres   o Data Warehouse e a base de analise (schema loja)
+#   jupyter    JupyterLab com pandas e matplotlib: onde voce explora
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# As portas so ficam visiveis na sua maquina (127.0.0.1).
+# ==========================================================================
+name: jornada_dados_ds_eda
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: ds_eda_postgres
+    environment:
+      TZ: America/Sao_Paulo
+      POSTGRES_USER: sudoers
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: liga_sudoers_dw
+    ports:
+      - "127.0.0.1:${PORTA_POSTGRES:-9221}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./carga/ddl/00_criar_bancos.sql:/docker-entrypoint-initdb.d/00_criar_bancos.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sudoers -d liga_sudoers_dw"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [eda_net]
+
+  jupyter:
+    build: ./ferramentas
+    image: jornada_dados_ds_eda/jupyter
+    container_name: ds_eda_jupyter
+    # roda com o SEU usuario: os notebooks que voce salvar continuam seus
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: liga_sudoers_dw
+      PYTHONPATH: /app
+    ports:
+      - "127.0.0.1:${PORTA_JUPYTER:-9222}:8888"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [eda_net]
+
+networks:
+  eda_net:
+    name: jornada_dados_ds_eda_net
+
+volumes:
+  pgdata:

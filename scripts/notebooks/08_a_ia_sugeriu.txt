@@ -1,0 +1,61 @@
+=== md
+# Etapa 8 — A IA sugeriu
+
+> **Trilha:** 1 · 2 · 3 · 4 · 5 · 6 · 7 · **8** · 9 — roteiro em `trilha/08_a_ia_sugeriu/README.md`
+
+Uma ferramenta de IA leu a base e "achou" quatro padrões (em `ia/sugestoes.md`). Duas
+sugestões os dados sustentam; duas são **padrões falsos**. Esta etapa é sobre **rejeitar
+com número** — não "parece que não", e sim o valor que derruba a sugestão.
+=== code
+import pandas as pd
+import matplotlib
+from liga import sql, registrar, conferir
+df = sql("SELECT * FROM loja.pedidos")
+df["dt_venda"] = pd.to_datetime(df["dt_venda"])
+df["dev"] = df["devolvido"].astype(int)
+geral = round(100 * df["dev"].mean(), 1)
+geral
+=== md
+## C1 — Eletronicos devolve mais no período recente?
+=== code
+ele = df[df["categoria"] == "Eletronicos"]
+rec = round(100 * ele[ele["dt_venda"] >= pd.Timestamp("2026-07-18")]["dev"].mean(), 1)
+ant = round(100 * ele[ele["dt_venda"] < pd.Timestamp("2026-07-18")]["dev"].mean(), 1)
+print("Eletronicos recente:", rec, "%   antes:", ant, "%")
+=== md
+Recente bem acima do anterior: **C1 se sustenta** (é o que você viu na etapa 5).
+=== md
+## C2 — Clientes sem idade devolvem mais?
+=== code
+com_idade = round(100 * df[df["idade"].notna()]["dev"].mean(), 1)
+sem_idade = round(100 * df[df["idade"].isna()]["dev"].mean(), 1)
+print("com idade:", com_idade, "%   sem idade:", sem_idade, "%   geral:", geral, "%")
+=== md
+As duas taxas são praticamente iguais à geral: a falta de idade é um problema de
+**cadastro** (etapa 2), não um sinal de devolução. **C2 é rejeitada.**
+=== md
+## C3 — A Barato Fretes causa a alta?
+=== code
+(df.assign(dev=df["dev"]).groupby("transportadora")["dev"].mean().mul(100).round(1)
+   .sort_values(ascending=False).to_frame("% devolução"))
+=== md
+A devolução é parecida entre transportadoras: a Barato Fretes atrasa mais, mas não devolve
+mais. **C3 é rejeitada.**
+=== md
+## C4 — Pedidos baratos devolvem acima da média?
+=== code
+baratos = round(100 * df[(df["valor_total"] > 0) & (df["valor_total"] < 50)]["dev"].mean(), 1)
+print("baratos (< R$ 50):", baratos, "%   geral:", geral, "%")
+=== md
+Acima da geral: **C4 se sustenta** (a ponta baixa do U da etapa 4).
+
+> **Sua vez.** Das quatro sugestões, quais os dados **rejeitam**? Grave os códigos
+> (separados por vírgula):
+=== code
+registrar(8, ia_rejeitadas=["C2", "C3"])
+=== code
+conferir(8)
+=== md
+✅ **Etapa 8 concluída.** Você separou o padrão real do padrão inventado, com número.
+
+➡️ Continue em **`09_notebook_reproduzivel.ipynb`**.

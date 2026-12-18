@@ -1,0 +1,53 @@
+=== md
+# Etapa 3 — Distribuições e extremos
+
+> **Trilha:** 1 · 2 · **3** · 4 · 5 · 6 · 7 · 8 · 9 — roteiro em `trilha/03_distribuicoes_e_extremos/README.md`
+
+Nem todo valor extremo é problema. Esta etapa separa duas coisas que parecem iguais num
+histograma: o **erro** (um valor impossível, que tem de sair) e o **caso raro legítimo**
+(um valor extremo, mas real, que tem de ficar).
+=== code
+import pandas as pd
+import matplotlib
+from liga import sql, registrar, conferir
+=== md
+## 3.1 A distribuição do valor
+=== code
+df = sql("SELECT id_pedido, valor_total, peso_kg FROM loja.pedidos")
+df["valor_total"] = df["valor_total"].astype(float)
+df["peso_kg"] = df["peso_kg"].astype(float)
+df["valor_total"].describe()
+=== md
+O `min` negativo e o `max` gigante denunciam que há valores **impossíveis** no meio.
+=== code
+df["valor_total"].plot(kind="hist", bins=60, title="distribuição de valor_total", figsize=(7, 3));
+=== md
+## 3.2 Erros: valores impossíveis
+
+Um pedido não pode ter valor **negativo ou zero**, nem um valor absurdamente alto (acima
+de um milhão), nem **peso zero**. Isso é erro de digitação — tem de sair da análise.
+=== code
+erro = (df["valor_total"] <= 0) | (df["peso_kg"] <= 0) | (df["valor_total"] > 1_000_000)
+qtd_erros = int(erro.sum())
+qtd_erros
+=== md
+## 3.3 Casos raros, mas legítimos
+
+Já um pedido **acima de R$ 50.000** (um móvel caro, um lote de eletrônicos) é raro,
+mas **real**. Tirar esses junto com os erros apagaria clientes de verdade.
+=== code
+raro = (df["valor_total"] >= 50_000) & (df["valor_total"] <= 1_000_000)
+qtd_raros = int(raro.sum())
+qtd_raros
+=== md
+> **Sua vez.** O histograma não distingue erro de raridade: quem faz isso é a **regra de
+> negócio**. Valor <= 0, peso <= 0 ou valor absurdo são erros (saem); valor alto mas
+> plausível é raridade (fica). Grave as duas contagens:
+=== code
+registrar(3, qtd_erros=qtd_erros, qtd_raros_legitimos=qtd_raros)
+=== code
+conferir(3)
+=== md
+✅ **Etapa 3 concluída.** Os erros saem, os casos raros ficam.
+
+➡️ Continue em **`04_relacoes.ipynb`**.

@@ -1,0 +1,48 @@
+=== md
+# Etapa 9 — O notebook reproduzível
+
+> **Trilha:** 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · **9** — roteiro em `trilha/09_notebook_reproduzivel/README.md`
+
+Uma análise exploratória só vale se **roda do zero e dá o mesmo resultado**. Esta etapa
+fecha a entrega: a conclusão da análise, registrada de forma que bate com o que você achou,
+e um número que **tem** de ser igual ao da etapa 1 — a análise fechando consigo mesma.
+=== code
+import pandas as pd
+import matplotlib
+from liga import sql, registrar, conferir, progresso
+=== md
+## 9.1 A conclusão
+
+Juntando tudo: a alta das devoluções é real (etapa 1) e se concentra numa categoria
+(etapa 5). Essa categoria é o **driver** da conclusão. As demais pistas (relação em U do
+valor, ausência de idade por canal) entram como hipóteses e ressalvas, não como causa.
+=== code
+df = sql("SELECT categoria, dt_venda, devolvido FROM loja.pedidos WHERE categoria IS NOT NULL")
+df["dt_venda"] = pd.to_datetime(df["dt_venda"])
+df["dev"] = df["devolvido"].astype(int)
+rec = df[df["dt_venda"] >= pd.Timestamp("2026-07-18")].groupby("categoria")["dev"].mean()
+ant = df[df["dt_venda"] < pd.Timestamp("2026-07-18")].groupby("categoria")["dev"].mean()
+driver = (rec.reindex(ant.index).fillna(0) - ant.fillna(0)).idxmax()
+driver
+=== md
+## 9.2 O número que fecha a conta
+
+A taxa de devolução geral, recalculada do zero, tem de ser a mesma da etapa 1.
+=== code
+taxa = round(100 * sql("SELECT devolvido FROM loja.pedidos")["devolvido"].mean(), 1)
+taxa
+=== md
+> **Sua vez.** A sua conclusão: qual é o driver da alta? E a taxa geral fecha com a etapa 1?
+=== code
+registrar(9, conclusao_driver=driver, taxa_devolucao_pct=taxa)
+=== code
+conferir(9)
+=== md
+## 9.3 O placar
+=== code
+progresso()
+=== md
+✅ **Etapa 9 concluída.** A trilha está completa: a análise roda do zero, fecha consigo
+mesma e tem uma conclusão clara.
+
+➡️ Agora os desafios: **`desafios/desafios.md`**.

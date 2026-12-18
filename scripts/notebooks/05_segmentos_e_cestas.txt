@@ -1,0 +1,55 @@
+=== md
+# Etapa 5 — Segmentos e cestas
+
+> **Trilha:** 1 · 2 · 3 · 4 · **5** · 6 · 7 · 8 · 9 — roteiro em `trilha/05_segmentos_e_cestas/README.md`
+
+A taxa geral subiu (etapa 1). Mas uma média esconde quem puxou a alta. Esta etapa procura
+o **segmento** responsável: o grupo cuja devolução disparou no período recente.
+=== code
+import pandas as pd
+import matplotlib
+from liga import sql, registrar, conferir
+=== md
+## 5.1 A alta, quebrada por categoria
+
+Comparamos a taxa recente (últimos 45 dias) com a anterior, **por categoria** de produto.
+=== code
+df = sql("SELECT categoria, dt_venda, devolvido FROM loja.pedidos WHERE categoria IS NOT NULL")
+df["dt_venda"] = pd.to_datetime(df["dt_venda"])
+df["dev"] = df["devolvido"].astype(int)
+rec = df[df["dt_venda"] >= pd.Timestamp("2026-07-18")].groupby("categoria")["dev"].mean()
+ant = df[df["dt_venda"] < pd.Timestamp("2026-07-18")].groupby("categoria")["dev"].mean()
+delta = (rec.reindex(ant.index).fillna(0) - ant.fillna(0)).mul(100).round(1).sort_values(ascending=False)
+delta.to_frame("alta (pontos %)")
+=== code
+delta.head(6).plot(kind="bar", title="aumento da devolução por categoria (pontos %)",
+                   rot=30, legend=False, figsize=(7, 3));
+=== md
+Uma categoria está muito acima das outras: é ela que puxa a média geral para cima.
+=== md
+## 5.2 As cestas (o que vem junto)
+
+De passagem, uma espiada em quais categorias aparecem mais nos pedidos — a base para uma
+análise de cestas de compras:
+=== code
+sql("""
+SELECT categoria, count(*) AS itens
+FROM loja.itens
+GROUP BY categoria
+ORDER BY itens DESC
+LIMIT 5
+""")
+=== md
+> **Sua vez.** A alta não é geral: ela se concentra numa **categoria**. Qual é o segmento
+> responsável (o topo do gráfico)?
+
+Grave o segmento e o recorte:
+=== code
+segmento = delta.index[0]
+registrar(5, segmento_responsavel=segmento, recorte="categoria")
+=== code
+conferir(5)
+=== md
+✅ **Etapa 5 concluída.** Você achou o segmento que explica a alta.
+
+➡️ Continue em **`06_hipoteses.ipynb`**.

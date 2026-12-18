@@ -1,0 +1,69 @@
+=== md
+# Etapa 1 — Da pergunta ao indicador
+
+> **Trilha:** **1** · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 — roteiro completo em `trilha/01_da_pergunta_ao_indicador/README.md`
+
+As devoluções subiram, e cada diretor tem uma explicação. A sua missão na disciplina
+é deixar os **dados** responderem. Mas antes de qualquer gráfico, um cientista de dados
+transforma a **pergunta de negócio** ("por que as devoluções subiram?") numa **pergunta
+analítica**: um indicador que dá para medir e um critério que diz se a resposta é sim.
+
+Nesta etapa você define o indicador e confirma, com número, que a alta é real.
+
+**Como usar este notebook:** clique numa célula de código e aperte `Shift + Enter`. Rode
+todas, em ordem. Onde houver **Sua vez**, é você quem escreve a resposta.
+=== code
+# As ferramentas da disciplina. Rode sempre esta célula primeiro.
+import pandas as pd
+import matplotlib
+from liga import sql, registrar, conferir, progresso
+=== md
+## 1.1 A base que você recebeu
+
+Você não vai re-modelar o Data Warehouse: você recebe um **extrato achatado**, uma linha
+por pedido, em `loja.pedidos`. É assim que uma base de análise chega na vida real.
+=== code
+sql("SELECT * FROM loja.pedidos ORDER BY id_pedido LIMIT 5")
+=== md
+A coluna `devolvido` diz se o pedido voltou. O nosso **indicador** é a **taxa de
+devolução**: a fração de pedidos devolvidos, em %.
+=== code
+df = sql("SELECT dt_venda, devolvido FROM loja.pedidos")
+df["dt_venda"] = pd.to_datetime(df["dt_venda"])
+taxa = round(100 * df["devolvido"].mean(), 1)
+taxa
+=== md
+## 1.2 A alta é real?
+
+"Subiu" em relação a quê? Precisa de um **recorte no tempo**. A foto da base é
+**2026-09-01**; vamos comparar os **últimos 45 dias** (a partir de 2026-07-18) com tudo o
+que veio antes.
+=== code
+recente = df[df["dt_venda"] >= pd.Timestamp("2026-07-18")]
+anterior = df[df["dt_venda"] < pd.Timestamp("2026-07-18")]
+taxa_recente = round(100 * recente["devolvido"].mean(), 1)
+taxa_anterior = round(100 * anterior["devolvido"].mean(), 1)
+print("recente:", taxa_recente, "%   anterior:", taxa_anterior, "%")
+=== code
+pd.Series({"anterior": taxa_anterior, "recente": taxa_recente}).plot(
+    kind="bar", title="taxa de devolução (%)", rot=0, legend=False, figsize=(5, 3));
+=== md
+> **Sua vez.** A pergunta de negócio era "por que as devoluções subiram?". A pergunta
+> **analítica** é: *a taxa de devolução dos últimos 45 dias é maior que a do período
+> anterior?* O **indicador** é a taxa de devolução; o **critério de resposta** é
+> "recente > anterior". Confirme no número acima antes de gravar.
+
+Grave a sua resposta:
+=== code
+registrar(1,
+          taxa_devolucao_pct=taxa,
+          taxa_recente_pct=taxa_recente,
+          taxa_anterior_pct=taxa_anterior,
+          subiu=bool(taxa_recente > taxa_anterior))
+=== code
+conferir(1)
+=== md
+✅ **Etapa 1 concluída.** Você tem um indicador medível e confirmou que a alta é real.
+
+➡️ Continue em **`02_perfil_e_ausentes.ipynb`**: antes de explicar a alta, é preciso saber
+em que você pode confiar na base.

@@ -1,0 +1,55 @@
+=== md
+# Etapa 2 — Perfil e ausentes
+
+> **Trilha:** 1 · **2** · 3 · 4 · 5 · 6 · 7 · 8 · 9 — roteiro em `trilha/02_perfil_e_ausentes/README.md`
+
+Antes de explicar a alta das devoluções, você precisa saber **em que confiar**. Esta
+etapa é o *perfilamento*: o tipo e a cardinalidade de cada coluna, e — o mais importante —
+**o que falta e por quê**. Dado que falta nunca falta "ao acaso": o padrão de ausência
+conta uma história.
+=== code
+import pandas as pd
+import matplotlib
+from liga import sql, registrar, conferir
+=== md
+## 2.1 O perfil de cada coluna
+
+Quantos nulos cada coluna tem?
+=== code
+df = sql("SELECT * FROM loja.pedidos")
+(df.isna().mean() * 100).round(1).sort_values(ascending=False).to_frame("% ausente")
+=== md
+A `idade` lidera, com cerca de **metade** dos pedidos sem ela. `dias_atraso` também tem
+muitos nulos — mas por um motivo **estrutural**: pedido que não foi entregue não tem
+atraso. A da idade é diferente: é uma ausência **plantada**, e tem um padrão.
+=== code
+pct_idade = round(100 * df["idade"].isna().mean(), 1)
+pct_idade
+=== md
+## 2.2 A ausência da idade tem padrão?
+
+Se a idade sumisse ao acaso, a fração de ausentes seria parecida em todo segmento. Vamos
+olhar por **canal de compra**:
+=== code
+por_canal = (df.assign(sem_idade=df["idade"].isna())
+               .groupby("canal")["sem_idade"].mean()
+               .mul(100).round(1).sort_values(ascending=False))
+por_canal.to_frame("% sem idade")
+=== code
+por_canal.plot(kind="bar", title="% sem idade por canal", rot=0, legend=False, figsize=(6, 3));
+=== md
+> **Sua vez.** A idade não some ao acaso: ela está **concentrada num canal**. Isso muda
+> tudo — preencher a idade com a média enganaria a análise, porque quem não tem idade não
+> é um cliente "médio", é um cliente **daquele canal**. Qual é o canal?
+
+Grave o segmento que explica a ausência (o canal do topo do gráfico):
+=== code
+segmento = por_canal.index[0]
+registrar(2, coluna_mais_ausente="idade", pct_ausente=pct_idade, segmento=segmento)
+=== code
+conferir(2)
+=== md
+✅ **Etapa 2 concluída.** Você achou a coluna mais ausente e descobriu que a ausência tem
+um padrão (o canal), não é aleatória.
+
+➡️ Continue em **`03_distribuicoes_e_extremos.ipynb`**.

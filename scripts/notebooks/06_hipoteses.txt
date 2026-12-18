@@ -1,0 +1,43 @@
+=== md
+# Etapa 6 — As hipóteses
+
+> **Trilha:** 1 · 2 · 3 · 4 · 5 · **6** · 7 · 8 · 9 — roteiro em `trilha/06_hipoteses/README.md`
+
+A análise exploratória não decide nada sozinha: ela **levanta hipóteses** para a etapa de
+modelagem testar. Uma hipótese só vale se tiver três coisas: um **dado** (onde olhar), um
+**recorte** (qual corte) e um **indicador** (o que medir).
+=== code
+import pandas as pd
+import matplotlib
+from liga import sql, registrar, conferir
+=== md
+## 6.1 O que você já descobriu
+
+* a devolução subiu no período recente (etapa 1);
+* a idade falta em metade da base, por canal (etapa 2);
+* valor tem relação em U com a devolução (etapa 4);
+* a alta se concentra numa categoria (etapa 5).
+
+## 6.2 As hipóteses (Sua vez)
+
+Escreva pelo menos **três** hipóteses para a modelagem testar. Exemplos, no formato
+**dado · recorte · indicador**:
+
+1. **A categoria do pedido prevê devolução.** Dado: `categoria`. Recorte: últimos 45 dias.
+   Indicador: taxa de devolução por categoria.
+2. **Pedidos de valor extremo (baixo ou alto) devolvem mais.** Dado: `valor_total` em
+   faixas. Recorte: base inteira, sem os erros. Indicador: taxa por faixa.
+3. **O canal de compra se relaciona com a qualidade do cadastro, não com a devolução.**
+   Dado: `canal`. Recorte: base inteira. Indicador: % sem idade e taxa de devolução por canal.
+
+A **variável candidata** mais forte, pelo que você viu, é a que mais separou a devolução.
+=== code
+# a variável candidata principal e quantas hipóteses você registrou
+registrar(6, variavel_candidata="categoria", n_hipoteses=3)
+=== code
+conferir(6)
+=== md
+✅ **Etapa 6 concluída.** Você tem uma lista de hipóteses, cada uma com dado, recorte e
+indicador.
+
+➡️ Continue em **`07_vazamento.ipynb`**.
