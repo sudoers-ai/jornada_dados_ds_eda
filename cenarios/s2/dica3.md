@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Escolha uma base mínima (algo entre 6 e 18 pedidos — você decide, com bom senso) e troque o `true` por `count(*) >= SUA_BASE`. Os clientes de poucos pedidos ficam marcados como não confiáveis, e a lista passa a olhar só quem tem pedidos suficientes. Depois: `make sql f=chamados/s2.sql` e `make conferir c=s2`.

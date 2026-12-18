@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** O ticket típico é o do cliente do meio, não a média. Olhe os maiores valores de uma categoria suspeita: `SELECT valor_total FROM loja.pedidos WHERE categoria='Eletronicos' AND valor_total>0 AND valor_total<=1000000 ORDER BY valor_total DESC LIMIT 10;`. Poucos pedidos muito caros erguem a média sozinhos.

@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Veja até quando a base tem dados: `SELECT max(dt_venda) FROM loja.pedidos;`. O último mês do painel tem o mês inteiro, ou só os primeiros dias? Compare o número de pedidos do último mês com o dos meses anteriores.

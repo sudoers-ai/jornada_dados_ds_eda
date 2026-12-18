@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Troque `sum(dev)` por `round(100.0*avg(dev),1)` nos dois períodos, e a `variacao` pela diferença das taxas (em pontos). Com a taxa, você vai ver que a alta está concentrada numa **categoria** (Eletronicos, nos últimos 45 dias) — não na transportadora nem no app. Depois: `make sql f=chamados/s1.sql` e `make conferir c=s1`.

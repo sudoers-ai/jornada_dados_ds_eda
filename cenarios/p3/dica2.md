@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** Com só duas faixas, o meio (que devolve pouco) é diluído nas duas metades, e parece que "barato devolve mais". A relação de verdade é em **U**: pedidos **baratos** e pedidos **caros** devolvem mais; o **meio** devolve menos. Duas faixas não conseguem mostrar isso.

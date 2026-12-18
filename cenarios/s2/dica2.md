@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A coluna `confiavel` está `true` para todos os clientes, inclusive os de poucos pedidos. Com base pequena, uma devolução a mais já muda a taxa em dezenas de pontos: é ruído, não sinal. Sinalizar um cliente por causa disso seria marcar no escuro.

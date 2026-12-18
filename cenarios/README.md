@@ -29,10 +29,10 @@ consulta sobre a base `loja`, e a correção é a mesma decisão que o aluno tom
   qual coluna: ela conta o que ainda não bate e dá um exemplo. As dicas fazem o resto.
 * **🔴 Sênior:** o pedido diz o que precisa acontecer, e o como é decisão do aluno.
 
-> **Nesta entrega estão prontos os 3 chamados 🟢 Júnior (`j1`, `j2`, `j3`).** Os 🟡 Pleno
-> (`p1`–`p3`) e os 🔴 Sênior (`s1`–`s3`) entram numa entrega seguinte, no mesmo formato:
-> basta criar as pastas `cenarios/p1`… e `cenarios/s1`… com os mesmos arquivos. O motor, o
-> `make cenarios` e os testes já aceitam os nove; eles aparecem assim que as pastas existem.
+> **Estão prontos os nove chamados:** 🟢 Júnior (`j1`–`j3`), 🟡 Pleno (`p1`–`p3`) e
+> 🔴 Sênior (`s1`–`s3`). Cada um é uma pasta com os mesmos arquivos (`chamado.md`, três
+> dicas, `consulta.sql`, `desfazer.sql` e `conferir.sql`). O motor, o `make cenarios` e os
+> testes aceitam os nove.
 
 ## As regras
 

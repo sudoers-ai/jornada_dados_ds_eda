@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Olhe os clientes do topo: quantos pedidos cada um tem? `SELECT id_cliente, count(*) pedidos, round(100.0*avg((devolvido)::int),1) taxa FROM loja.pedidos GROUP BY id_cliente ORDER BY taxa DESC, pedidos LIMIT 10;`. Uma taxa de 40% em cima de 5 pedidos (2 devoluções) não é uma taxa — é acaso.

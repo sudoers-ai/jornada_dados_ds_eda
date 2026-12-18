@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** Os valores impossíveis já estão fora. O que sobra são pedidos **caros de verdade** — raros, mas legítimos (um eletrônico de alto valor, um sofá). A **média** deixa esses poucos distorcerem o número; eles não são o cliente típico. Para um resumo que não se curva aos extremos, você precisa de outra medida de centro.

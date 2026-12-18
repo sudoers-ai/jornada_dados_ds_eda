@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Troque as duas metades por **três faixas**: `baixo` (abaixo de 10.000), `medio` (de 10.000 a 40.000) e `alto` (40.000 ou mais). Aí a maior faixa (o meio) aparece com a menor devolução, e as pontas com a maior. Depois: `make sql f=chamados/p3.sql` e `make conferir c=p3`.

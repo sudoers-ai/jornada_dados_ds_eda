@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Quando um número cai, pergunte: caiu a *venda*, ou cresceu o que você *tira* da conta? Em agosto, compare quantos pedidos de Eletronicos foram feitos (todos) com os que a sua view contou: `SELECT count(*) FROM loja.pedidos WHERE categoria='Eletronicos' AND dt_venda >= DATE '2026-08-01' AND dt_venda < DATE '2026-09-01';`.

@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A coluna `completo` está `true` para todos os meses. Mas a foto da base é de 2026-09-01: o mês de setembro tem só **um dia** de vendas. Comparar esse mês com os que fecharam faz parecer uma queda de 99% que não existe — o mês só não terminou.

@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Tire o `AND NOT devolvido`: conte **todos** os pedidos de Eletronicos do mês (a demanda). Vai ver que a venda está estável — o que subiu foi a devolução, não a queda de demanda. Depois: `make sql f=chamados/p1.sql` e `make conferir c=p1`.

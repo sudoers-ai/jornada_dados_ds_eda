@@ -21,10 +21,19 @@ Marque o que já fez. Cada etapa termina com `make conferir e=N`.
 - [ ] **Etapa 8 — A IA sugeriu:** `make conferir e=8`
 - [ ] **Etapa 9 — O notebook reproduzível:** `make conferir e=9`
 
-## Chamados do dia a dia (🟢 Júnior)
+## Chamados do dia a dia
+### 🟢 Júnior
 - [ ] `j1` — Metade das idades está vazia
 - [ ] `j2` — A taxa de devolução por categoria não fecha
 - [ ] `j3` — O ticket médio deu negativo numa categoria
+### 🟡 Pleno
+- [ ] `p1` — As vendas caíram mesmo em agosto?
+- [ ] `p2` — O ticket "típico" de Eletronicos parece alto demais
+- [ ] `p3` — O valor do pedido não tem nada a ver com a devolução?
+### 🔴 Sênior
+- [ ] `s1` — Cada diretor tem uma causa para as devoluções
+- [ ] `s2` — Vamos sinalizar os clientes que mais devolvem?
+- [ ] `s3` — O faturamento do mês atual despencou — reporto queda?
 
 ## Fim de aula
 - [ ] Salvei os notebooks (`Ctrl + S`)

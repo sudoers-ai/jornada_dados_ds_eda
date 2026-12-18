@@ -153,8 +153,8 @@ Tempo estimado: de 4 a 5 horas. O ambiente guarda o seu progresso entre uma aula
 ## 🚨 Chamados do dia a dia
 
 Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado e o problema
-aparece no seu ambiente. São 🟢 Júnior (`j1` a `j3`); os 🟡 Pleno e 🔴 Sênior chegam numa
-próxima entrega.
+aparece no seu ambiente. São nove: 🟢 Júnior (`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e
+🔴 Sênior (`s1` a `s3`), do mais guiado ao mais aberto.
 
 | Comando | O que faz |
 |---|---|

@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Troque `avg(valor_total)` pela **mediana**: `percentile_cont(0.5) WITHIN GROUP (ORDER BY valor_total)`. A mediana é o valor do meio — não se deixa puxar pelos extremos. Mantenha o filtro de valor válido. Depois: `make sql f=chamados/p2.sql` e `make conferir c=p2`.

@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Cada diretor olhou um pedaço. Teste os três de uma vez: para canal, transportadora e categoria, qual era a devolução **antes** dos últimos 45 dias e qual é **agora**? Comece por `SELECT * FROM chamados.motor_da_alta ORDER BY variacao DESC;` e repare no que está sendo somado.

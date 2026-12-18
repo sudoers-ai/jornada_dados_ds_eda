@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A view compara a **contagem** de devoluções. Um grupo grande devolve mais em número só por ser grande — isso não quer dizer que piorou. Para comparar grupos de tamanhos diferentes, use a **taxa** (devoluções ÷ pedidos, em %) em cada período: é a única forma justa.

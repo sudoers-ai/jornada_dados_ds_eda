@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A view conta só os pedidos com `NOT devolvido`. A devolução de Eletronicos disparou nos últimos meses (você viu isso na trilha), então a cada mês você tira *mais* pedidos da conta — e é isso, não a demanda, que derruba agosto. A venda **aconteceu**, mesmo que o produto tenha voltado depois.

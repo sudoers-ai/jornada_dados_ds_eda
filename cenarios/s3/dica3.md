@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Marque `completo` como verdadeiro só para os meses **anteriores** ao mês da foto. Em SQL: `completo = (mes < date_trunc('month', DATE '2026-09-01'))`, ou compare com `date_trunc('month', (SELECT max(dt_venda) FROM loja.pedidos))`. O mês da foto fica marcado como incompleto. Depois: `make sql f=chamados/s3.sql` e `make conferir c=s3`.
