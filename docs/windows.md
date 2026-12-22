@@ -122,7 +122,7 @@ cd jornada_dados_ds_eda
 > os finais de linha podem quebrar os scripts.
 
 Pronto. Volte ao README principal e siga do passo
-**[3. Confira o terreno](../README.md#3-confira-o-terreno)** (`make verificar`).
+**[2. Confira o terreno](../README.md#2-confira-o-terreno)** (`make verificar`).
 
 ---
 
