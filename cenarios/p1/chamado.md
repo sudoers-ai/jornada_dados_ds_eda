@@ -3,8 +3,8 @@
 **De:** Eduardo, da Diretoria Comercial
 
 > Puxei as vendas de **Eletronicos** mês a mês na view `chamados.vendas_eletronicos`, e o
-> número vem **caindo**, com **agosto no fundo do poço**. A diretoria já fala em encolher a
-> categoria. Antes de eu levar isso: a **venda** caiu mesmo (menos gente comprando), ou tem
+> número vem **caindo**, com **agosto no fundo do poço** entre os meses já fechados.
+> A diretoria já fala em encolher a categoria. Antes de eu levar isso: a **venda** caiu mesmo (menos gente comprando), ou tem
 > alguma coisa torta na conta? Preciso saber quantos pedidos de Eletronicos a gente de fato
 > **vendeu** em cada mês.
 
