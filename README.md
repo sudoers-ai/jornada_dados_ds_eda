@@ -1,6 +1,7 @@
 # 🔎 Liga Sudoers — Análise Exploratória de Dados
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A causa que cada um inventa».** Você deixa os dados responderem: separa a pergunta do palpite, acha o padrão escondido e sabe quando o número engana.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_eda) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**. A disciplina de modelagem
 > ([`jornada_dados_modelagem_ds`](https://github.com/sudoers-ai/jornada_dados_modelagem_ds))
