@@ -94,11 +94,16 @@ Siga primeiro o guia **[Preparando o Windows](./docs/windows.md)** (WSL2, Docker
 
 ### 1. Baixe o repositório
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ds_eda.git
 cd jornada_dados_ds_eda
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 ### 2. Confira o terreno
 
