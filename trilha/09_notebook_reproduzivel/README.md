@@ -20,7 +20,6 @@ A conclusão (o driver da alta) e um número que tem de bater com a etapa 1: a a
 
 No terminal (no Windows, o do **Ubuntu**), na pasta do repositório:
 
-<!-- rodar: shell -->
 ```bash
 make status
 ```
@@ -33,14 +32,14 @@ No navegador (no Windows, o do próprio Windows): **http://localhost:9222**. Na 
 
 ### 3. Rode as células, em ordem
 
-Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem decide e grava a resposta (a célula `registrar(9, ...)`).
+Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem faz a conta e decide: troque cada `None` (ou lista vazia) da célula pela sua resposta e rode a célula, que grava com `registrar(9, ...)`.
 
 O que observar pelo caminho:
 
 | Seção | O que observar |
 |---|---|
-| 9.1 | o driver da alta, recalculado |
-| 9.2 | a taxa geral igual à da etapa 1 |
+| 9.1 | o resumo da conclusão |
+| 9.2 | o driver e a taxa geral, que você recalcula do zero |
 | 9.3 | o placar completo |
 
 <!-- videos:inicio -->
@@ -55,16 +54,14 @@ Você terminou quando consegue responder, sem olhar:
 
 * Qual é a conclusão: o que puxa a devolução?
 * A taxa geral fecha com a etapa 1?
-* Quais são os limites da análise (ausência de idade, erros removidos)?
+* Quais são os limites da análise (dados que faltam, erros removidos)?
 
-A sua resposta fica gravada quando a célula `registrar(9, ...)` roda sem erro. A conferência compara o que você gravou com o que os dados dizem.
+A sua resposta fica gravada quando a célula «Sua vez», já preenchida, mostra **Resposta gravada**. Rodar o notebook sem preencher não grava nada. A conferência compara o que você gravou com o que os dados dizem.
 
-<!-- teste: make testar-trilha args="--notebook 09" -->
 ## ✔️ Confira a etapa 9
 
 Antes, **salve o notebook** no JupyterLab (`Ctrl + S`). No terminal:
 
-<!-- rodar: shell -->
 ```bash
 make conferir e=9
 ```

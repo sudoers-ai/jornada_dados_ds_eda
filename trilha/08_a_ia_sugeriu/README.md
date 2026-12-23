@@ -27,7 +27,6 @@ Seu trabalho é **rejeitar com número**: o valor que derruba a sugestão falsa,
 
 No terminal (no Windows, o do **Ubuntu**), na pasta do repositório:
 
-<!-- rodar: shell -->
 ```bash
 make status
 ```
@@ -40,7 +39,7 @@ No navegador (no Windows, o do próprio Windows): **http://localhost:9222**. Na 
 
 ### 3. Rode as células, em ordem
 
-Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem decide e grava a resposta (a célula `registrar(8, ...)`).
+Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem faz a conta e decide: troque cada `None` (ou lista vazia) da célula pela sua resposta e rode a célula, que grava com `registrar(8, ...)`.
 
 O que observar pelo caminho:
 
@@ -54,16 +53,14 @@ Você terminou quando consegue responder, sem olhar:
 
 * Quais sugestões os dados sustentam?
 * Quais os dados rejeitam, e com qual número?
-* Por que a falta de idade não é sinal de devolução?
+* O que derruba cada sugestão que você rejeitou?
 
-A sua resposta fica gravada quando a célula `registrar(8, ...)` roda sem erro. A conferência compara o que você gravou com o que os dados dizem.
+A sua resposta fica gravada quando a célula «Sua vez», já preenchida, mostra **Resposta gravada**. Rodar o notebook sem preencher não grava nada. A conferência compara o que você gravou com o que os dados dizem.
 
-<!-- teste: make testar-trilha args="--notebook 08" -->
 ## ✔️ Confira a etapa 8
 
 Antes, **salve o notebook** no JupyterLab (`Ctrl + S`). No terminal:
 
-<!-- rodar: shell -->
 ```bash
 make conferir e=8
 ```

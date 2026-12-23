@@ -19,37 +19,42 @@ Quantos nulos cada coluna tem?
 df = sql("SELECT * FROM loja.pedidos")
 (df.isna().mean() * 100).round(1).sort_values(ascending=False).to_frame("% ausente")
 === md
-A `idade` lidera, com cerca de **metade** dos pedidos sem ela. `dias_atraso` também tem
-muitos nulos — mas por um motivo **estrutural**: pedido que não foi entregue não tem
-atraso. A da idade é diferente: é uma ausência **plantada**, e tem um padrão.
-=== code
-pct_idade = round(100 * df["idade"].isna().mean(), 1)
-pct_idade
+Compare a tabela com o que cada coluna significa. Há colunas vazias por um motivo
+**estrutural**: só existe data e motivo de devolução para pedido devolvido, pedido que
+não foi entregue não tem atraso, e a transportadora só é definida no despacho (pedido que
+não saiu não tem nenhuma). Uma das colunas falta por **outro** motivo: é uma
+ausência plantada, e tem um padrão.
 === md
-## 2.2 A ausência da idade tem padrão?
+## 2.2 A ausência tem padrão?
 
-Se a idade sumisse ao acaso, a fração de ausentes seria parecida em todo segmento. Vamos
-olhar por **canal de compra**:
+Se um valor sumisse ao acaso, a fração de vazios seria parecida em todo grupo. O exemplo
+mostra um vazio estrutural, o de `dias_atraso`, quebrado por **status** do pedido:
 === code
-por_canal = (df.assign(sem_idade=df["idade"].isna())
-               .groupby("canal")["sem_idade"].mean()
-               .mul(100).round(1).sort_values(ascending=False))
-por_canal.to_frame("% sem idade")
+por_status = (df.assign(sem_atraso=df["dias_atraso"].isna())
+                .groupby("status")["sem_atraso"].mean()
+                .mul(100).round(1).sort_values(ascending=False))
+por_status.to_frame("% sem dias_atraso")
 === code
-por_canal.plot(kind="bar", title="% sem idade por canal", rot=0, legend=False, figsize=(6, 3));
+por_status.plot(kind="bar", title="% sem dias_atraso por status", rot=30, legend=False, figsize=(6, 3));
 === md
-> **Sua vez.** A idade não some ao acaso: ela está **concentrada num canal**. Isso muda
-> tudo — preencher a idade com a média enganaria a análise, porque quem não tem idade não
-> é um cliente "médio", é um cliente **daquele canal**. Qual é o canal?
+> **Sua vez.** Faça o mesmo com a coluna da ausência plantada. Quebre o vazio dela por
+> outros atributos do pedido (`canal`, `uf`, `forma_pagamento`) até um grupo saltar aos
+> olhos. Isso muda tudo: preencher com a média enganaria a análise, porque quem não tem o
+> dado não é um cliente "médio", é um cliente **daquele grupo**.
 
-Grave o segmento que explica a ausência (o canal do topo do gráfico):
+Grave a coluna, o percentual de linhas vazias nela (1 casa) e o **grupo** onde o vazio se
+concentra (o valor, como aparece na base). Troque cada `None` e rode a célula:
 === code
-segmento = por_canal.index[0]
-registrar(2, coluna_mais_ausente="idade", pct_ausente=pct_idade, segmento=segmento)
+# Sua vez: a coluna com a ausência plantada, o quanto falta e onde o vazio se concentra
+coluna_mais_ausente = None  # nome da coluna, entre aspas
+pct_ausente = None          # % de linhas vazias nessa coluna, 1 casa
+segmento = None             # o grupo em que o vazio se concentra, entre aspas
+
+registrar(2, coluna_mais_ausente=coluna_mais_ausente, pct_ausente=pct_ausente, segmento=segmento)
 === code
 conferir(2)
 === md
-✅ **Etapa 2 concluída.** Você achou a coluna mais ausente e descobriu que a ausência tem
-um padrão (o canal), não é aleatória.
+✅ Com o `conferir(2)` verde, a etapa 2 está concluída: você achou a ausência plantada e
+viu que ela tem um padrão, não é aleatória.
 
 ➡️ Continue em **`03_distribuicoes_e_extremos.ipynb`**.

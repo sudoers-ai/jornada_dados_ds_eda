@@ -7,9 +7,9 @@ Terminou a trilha? Estes desafios não têm conferência automática: o entregá
 
 1. **O perfil completo da base.** Monte um relatório de perfilamento de todas as colunas:
    tipo, cardinalidade, % de ausência e, para as numéricas, mínimo, máximo e os quartis.
-   Aponte, além da idade, qualquer outra coluna cuja ausência tenha padrão.
+   Aponte, além da que você achou na etapa 2, qualquer outra coluna cuja ausência tenha padrão.
 
-2. **A relação em U, medida.** Quantifique a relação não linear entre valor e devolução:
+2. **Valor e devolução, medidos.** Quantifique a relação entre valor e devolução:
    quantas faixas de valor separam melhor a devolução? Mostre num gráfico e defenda o corte.
 
 3. **A cesta de compras.** Com `loja.itens`, ache os pares de categorias que mais aparecem

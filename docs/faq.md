@@ -34,7 +34,8 @@ gráfico.
 
 **`make conferir e=N` reprova e eu não sei por quê.** Leia a **dica** de cada ❌: ela diz o
 que olhar, sem entregar o número. Rode as células do notebook até o fim e confira se a
-célula `registrar(N, ...)` rodou sem erro — é ela que grava a sua resposta.
+célula «Sua vez» mostrou **Resposta gravada**. Se ela disse que falta preencher, troque o
+`None` pela sua resposta e rode de novo.
 
 **Gravei a resposta e mesmo assim reprova.** O valor que você gravou não bate com o que os
 dados dizem. Refaça o cálculo da etapa. Para recomeçar a etapa do zero: `make refazer e=N`.

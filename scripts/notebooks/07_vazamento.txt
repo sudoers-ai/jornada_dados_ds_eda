@@ -19,24 +19,23 @@ list(df.columns)
 === md
 ## 7.2 A pergunta de cada coluna: "isso existe na HORA da compra?"
 
-| Coluna | Existe na hora da compra? |
-|---|---|
-| `dt_venda`, `uf`, `canal`, `idade`, `categoria`, `valor_total`, `peso_kg`, `forma_pagamento`, `transportadora` | sim — são conhecidas no ato |
-| `dias_atraso` | **não** — só depois da entrega |
-| `status` | **não** — é o desfecho final do pedido |
-| `dt_devolucao` | **não** — só existe se (e quando) devolveu |
-| `motivo_devolucao` | **não** — idem |
-| `devolvido` | é o **alvo**, não uma variável de entrada |
+Por exemplo, `dt_venda` existe: é o próprio momento da compra. Uma coluna que só é
+preenchida **depois** dele é vazamento. Percorra a lista acima, coluna por coluna, e pense
+em quando cada uma fica sabida. `devolvido` é o **alvo**, não uma variável de entrada: ele
+não entra na lista.
 
-> **Sua vez.** Liste as colunas que **não existiriam na hora da compra** — as que vazam o
-> futuro para dentro do modelo. (O alvo, `devolvido`, não entra na lista: ele é o que se
-> quer prever.)
+> **Sua vez.** Liste as colunas que **não existiriam na hora da compra**, as que vazam o
+> futuro para dentro do modelo.
+
+Troque o `None` por uma lista de nomes, entre colchetes, e rode a célula:
 === code
-vazamentos = ["dias_atraso", "dt_devolucao", "motivo_devolucao", "status"]
+# Sua vez: as colunas que não existiriam na hora da compra
+vazamentos = None  # uma lista com os nomes, cada um entre aspas
+
 registrar(7, vazamentos=vazamentos)
 === code
 conferir(7)
 === md
-✅ **Etapa 7 concluída.** Você apontou as colunas que vazam o futuro.
+✅ Com o `conferir(7)` verde, a etapa 7 está concluída: você apontou as colunas que vazam o futuro.
 
 ➡️ Continue em **`08_a_ia_sugeriu.ipynb`**.

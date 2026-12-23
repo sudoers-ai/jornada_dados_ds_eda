@@ -26,28 +26,35 @@ df["valor_total"].plot(kind="hist", bins=60, title="distribuição de valor_tota
 
 Um pedido não pode ter valor **negativo ou zero**, nem um valor absurdamente alto (acima
 de um milhão), nem **peso zero**. Isso é erro de digitação — tem de sair da análise.
+=== md
+O exemplo conta só a primeira regra, o valor negativo ou zero:
 === code
-erro = (df["valor_total"] <= 0) | (df["peso_kg"] <= 0) | (df["valor_total"] > 1_000_000)
-qtd_erros = int(erro.sum())
-qtd_erros
+negativos = df["valor_total"] <= 0
+int(negativos.sum())
 === md
 ## 3.3 Casos raros, mas legítimos
 
-Já um pedido **acima de R$ 50.000** (um móvel caro, um lote de eletrônicos) é raro,
-mas **real**. Tirar esses junto com os erros apagaria clientes de verdade.
+Já um pedido **de R$ 50.000 para cima** (um móvel caro, um lote de eletrônicos), dentro do
+limite do absurdo, é raro, mas **real**. Tirar esses junto com os erros apagaria clientes
+de verdade. Olhe os maiores valores da base:
 === code
-raro = (df["valor_total"] >= 50_000) & (df["valor_total"] <= 1_000_000)
-qtd_raros = int(raro.sum())
-qtd_raros
+df.sort_values("valor_total", ascending=False).head(10)
 === md
 > **Sua vez.** O histograma não distingue erro de raridade: quem faz isso é a **regra de
-> negócio**. Valor <= 0, peso <= 0 ou valor absurdo são erros (saem); valor alto mas
-> plausível é raridade (fica). Grave as duas contagens:
+> negócio**. Valor <= 0, peso <= 0 ou valor acima de um milhão são erros (saem); valor de
+> 50.000 a um milhão é raridade (fica).
+
+Conte as linhas com erro (qualquer uma das três regras) e os casos raros legítimos. Troque
+cada `None` e rode a célula para gravar:
 === code
-registrar(3, qtd_erros=qtd_erros, qtd_raros_legitimos=qtd_raros)
+# Sua vez: junte as três regras de erro e conte; depois conte os caros de verdade
+qtd_erros = None            # quantas linhas têm erro
+qtd_raros_legitimos = None  # quantas vão de 50.000 a 1.000.000
+
+registrar(3, qtd_erros=qtd_erros, qtd_raros_legitimos=qtd_raros_legitimos)
 === code
 conferir(3)
 === md
-✅ **Etapa 3 concluída.** Os erros saem, os casos raros ficam.
+✅ Com o `conferir(3)` verde, a etapa 3 está concluída: os erros saem, os casos raros ficam.
 
 ➡️ Continue em **`04_relacoes.ipynb`**.

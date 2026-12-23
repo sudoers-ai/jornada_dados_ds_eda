@@ -135,7 +135,7 @@ dica:        ## a proxima dica de um chamado (make dica c=j1)
 cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 	@bash scripts/cenario.sh listar
 
-testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
+testar-trilha: ## (manutencao) roda os notebooks em ordem: sem a solucao, tem de reprovar
 	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
@@ -146,6 +146,7 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 # ------------------------------------------------- familia de imagens / provas (unificacao)
 testar-docs: ## (manutencao) confere os docs e a familia de imagens
 	@python3 tests/conferir_docs.py
+	@python3 tests/test_sua_vez.py
 	@if [ -f checar_familia.py ]; then python3 checar_familia.py; else echo "  (checar_familia.py pendente: copie de comum/ com copiar_familia.sh)"; fi
 	@$(MAKE) --no-print-directory conferir-videos
 
@@ -167,7 +168,7 @@ testar-com-solucao: subir ## (prova privada) aplica SOLUCOES: etapas e solucoes 
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/das/solucoes" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
-	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py --com-solucao
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
 

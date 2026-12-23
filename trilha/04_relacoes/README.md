@@ -12,7 +12,7 @@
 
 A correlação de Pearson só vê a relação **linear**. Duas variáveis podem ter correlação quase zero e, ainda assim, estarem muito relacionadas — em **curva**.
 
-A devolução cai e sobe conforme o valor: é uma relação em U, invisível para a correlação.
+Por isso, além do coeficiente, você vai olhar a taxa de devolução por faixa de valor.
 
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
@@ -27,7 +27,6 @@ A devolução cai e sobe conforme o valor: é uma relação em U, invisível par
 
 No terminal (no Windows, o do **Ubuntu**), na pasta do repositório:
 
-<!-- rodar: shell -->
 ```bash
 make status
 ```
@@ -40,13 +39,13 @@ No navegador (no Windows, o do próprio Windows): **http://localhost:9222**. Na 
 
 ### 3. Rode as células, em ordem
 
-Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem decide e grava a resposta (a célula `registrar(4, ...)`).
+Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem faz a conta e decide: troque cada `None` (ou lista vazia) da célula pela sua resposta e rode a célula, que grava com `registrar(4, ...)`.
 
 O que observar pelo caminho:
 
 | Seção | O que observar |
 |---|---|
-| 4.1 | a correlação perto de zero, e depois o U na taxa por faixa |
+| 4.1 | o coeficiente de correlação, e depois a taxa que você calcula em cada faixa |
 
 ## ✅ Como saber que deu certo
 
@@ -56,14 +55,12 @@ Você terminou quando consegue responder, sem olhar:
 * Qual faixa de valor devolve menos?
 * Por que a correlação não via a relação?
 
-A sua resposta fica gravada quando a célula `registrar(4, ...)` roda sem erro. A conferência compara o que você gravou com o que os dados dizem.
+A sua resposta fica gravada quando a célula «Sua vez», já preenchida, mostra **Resposta gravada**. Rodar o notebook sem preencher não grava nada. A conferência compara o que você gravou com o que os dados dizem.
 
-<!-- teste: make testar-trilha args="--notebook 04" -->
 ## ✔️ Confira a etapa 4
 
 Antes, **salve o notebook** no JupyterLab (`Ctrl + S`). No terminal:
 
-<!-- rodar: shell -->
 ```bash
 make conferir e=4
 ```

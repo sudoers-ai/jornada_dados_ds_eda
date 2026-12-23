@@ -13,3 +13,4 @@ from liga.banco import executar, sql          # noqa: F401
 from liga.achados import registrar            # noqa: F401
 from liga.conferir import conferir            # noqa: F401
 from liga.progresso import progresso          # noqa: F401
+from liga.hipoteses import contar_hipoteses   # noqa: F401

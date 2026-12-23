@@ -28,42 +28,53 @@ sql("SELECT * FROM loja.pedidos ORDER BY id_pedido LIMIT 5")
 A coluna `devolvido` diz se o pedido voltou. O nosso **indicador** é a **taxa de
 devolução**: a fração de pedidos devolvidos, em %.
 === code
-df = sql("SELECT dt_venda, devolvido FROM loja.pedidos")
+df = sql("SELECT dt_venda, valor_total, devolvido FROM loja.pedidos")
 df["dt_venda"] = pd.to_datetime(df["dt_venda"])
-taxa = round(100 * df["devolvido"].mean(), 1)
-taxa
+df["valor_total"] = df["valor_total"].astype(float)
+df.head()
 === md
 ## 1.2 A alta é real?
 
 "Subiu" em relação a quê? Precisa de um **recorte no tempo**. A foto da base é
 **2026-09-01**; vamos comparar os **últimos 45 dias** (a partir de 2026-07-18) com tudo o
 que veio antes.
+
+Veja o recorte funcionando com outro número, o **valor mediano** do pedido:
 === code
 recente = df[df["dt_venda"] >= pd.Timestamp("2026-07-18")]
 anterior = df[df["dt_venda"] < pd.Timestamp("2026-07-18")]
-taxa_recente = round(100 * recente["devolvido"].mean(), 1)
-taxa_anterior = round(100 * anterior["devolvido"].mean(), 1)
-print("recente:", taxa_recente, "%   anterior:", taxa_anterior, "%")
+mediana_recente = round(recente["valor_total"].median(), 2)
+mediana_anterior = round(anterior["valor_total"].median(), 2)
+print("recente:", mediana_recente, "   anterior:", mediana_anterior)
 === code
-pd.Series({"anterior": taxa_anterior, "recente": taxa_recente}).plot(
-    kind="bar", title="taxa de devolução (%)", rot=0, legend=False, figsize=(5, 3));
+pd.Series({"anterior": mediana_anterior, "recente": mediana_recente}).plot(
+    kind="bar", title="valor mediano do pedido (R$)", rot=0, legend=False, figsize=(5, 3));
 === md
 > **Sua vez.** A pergunta de negócio era "por que as devoluções subiram?". A pergunta
 > **analítica** é: *a taxa de devolução dos últimos 45 dias é maior que a do período
 > anterior?* O **indicador** é a taxa de devolução; o **critério de resposta** é
-> "recente > anterior". Confirme no número acima antes de gravar.
+> "recente > anterior".
 
-Grave a sua resposta:
+Calcule a taxa (em %, com 1 casa) na base inteira, no período recente e no anterior. A
+coluna `devolvido` é verdadeiro ou falso, então a **média** dela é a fração devolvida.
+Depois responda se subiu. Troque cada `None` e rode a célula para gravar:
 === code
+# Sua vez: a taxa de devolução (%) no total e nos dois períodos, e se subiu
+taxa_devolucao_pct = None  # base inteira (df), 1 casa
+taxa_recente_pct = None    # só o período recente, 1 casa
+taxa_anterior_pct = None   # só o período anterior, 1 casa
+subiu = None               # True ou False
+
 registrar(1,
-          taxa_devolucao_pct=taxa,
-          taxa_recente_pct=taxa_recente,
-          taxa_anterior_pct=taxa_anterior,
-          subiu=bool(taxa_recente > taxa_anterior))
+          taxa_devolucao_pct=taxa_devolucao_pct,
+          taxa_recente_pct=taxa_recente_pct,
+          taxa_anterior_pct=taxa_anterior_pct,
+          subiu=subiu)
 === code
 conferir(1)
 === md
-✅ **Etapa 1 concluída.** Você tem um indicador medível e confirmou que a alta é real.
+✅ Com o `conferir(1)` verde, a etapa 1 está concluída: você tem um indicador medível e
+conferiu se a alta é real.
 
 ➡️ Continue em **`02_perfil_e_ausentes.ipynb`**: antes de explicar a alta, é preciso saber
 em que você pode confiar na base.

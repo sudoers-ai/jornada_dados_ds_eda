@@ -27,7 +27,6 @@ Uma hipótese só vale com três coisas: **dado** (onde olhar), **recorte** (qua
 
 No terminal (no Windows, o do **Ubuntu**), na pasta do repositório:
 
-<!-- rodar: shell -->
 ```bash
 make status
 ```
@@ -40,14 +39,14 @@ No navegador (no Windows, o do próprio Windows): **http://localhost:9222**. Na 
 
 ### 3. Rode as células, em ordem
 
-Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem decide e grava a resposta (a célula `registrar(6, ...)`).
+Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem faz a conta e decide: troque cada `None` (ou lista vazia) da célula pela sua resposta e rode a célula, que grava com `registrar(6, ...)`.
 
 O que observar pelo caminho:
 
 | Seção | O que observar |
 |---|---|
 | 6.1 | o resumo do que você já descobriu |
-| 6.2 | as três hipóteses, cada uma com dado, recorte e indicador |
+| 6.2 | as três hipóteses, sem repetir, cada uma como «Dado: ... Recorte: ... Indicador: ...» |
 
 ## ✅ Como saber que deu certo
 
@@ -57,14 +56,12 @@ Você terminou quando consegue responder, sem olhar:
 * Cada uma tem dado, recorte e indicador?
 * Qual é a variável candidata mais forte?
 
-A sua resposta fica gravada quando a célula `registrar(6, ...)` roda sem erro. A conferência compara o que você gravou com o que os dados dizem.
+A sua resposta fica gravada quando a célula «Sua vez», já preenchida, mostra **Resposta gravada**. Rodar o notebook sem preencher não grava nada. A conferência compara o que você gravou com o que os dados dizem.
 
-<!-- teste: make testar-trilha args="--notebook 06" -->
 ## ✔️ Confira a etapa 6
 
 Antes, **salve o notebook** no JupyterLab (`Ctrl + S`). No terminal:
 
-<!-- rodar: shell -->
 ```bash
 make conferir e=6
 ```

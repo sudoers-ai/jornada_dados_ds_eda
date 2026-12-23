@@ -5,7 +5,7 @@ Onde o seu trabalho fica gravado: o schema achados.
 Nos notebooks voce chama:
 
     from liga import registrar
-    registrar(2, coluna_mais_ausente="idade", pct_ausente=49.8, segmento="app_novo")
+    registrar(N, campo=valor, outro_campo=valor)
 
 Cada etapa de leitura e decisao termina gravando a SUA resposta. A conferencia
 (make conferir e=N) le o que voce gravou e compara com o que os dados dizem.
@@ -38,9 +38,21 @@ def _texto(v):
     return str(v)
 
 
+def _vazio(v):
+    return v is None or (isinstance(v, (str, list, tuple, set)) and len(v) == 0)
+
+
 def registrar(etapa, **respostas):
-    """Grava (ou atualiza) as suas respostas de uma etapa."""
+    """Grava (ou atualiza) as suas respostas de uma etapa.
+
+    Com um campo ainda sem preencher, nada e gravado: o que voce ja tinha fica."""
     etapa = int(etapa)
+    # lista do NumPy ou do pandas (array, Index, Series) vira lista comum
+    respostas = {k: v.tolist() if hasattr(v, "tolist") else v for k, v in respostas.items()}
+    faltam = [k for k, v in respostas.items() if _vazio(v)]
+    if faltam:
+        print("⬜ Falta preencher na célula «Sua vez»: %s. Nada foi gravado." % ", ".join(faltam))
+        return
     con = conexao()
     try:
         cur = con.cursor()

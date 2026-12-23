@@ -26,7 +26,6 @@ A média geral esconde quem puxou a alta. Quebrar a devolução **por segmento**
 
 No terminal (no Windows, o do **Ubuntu**), na pasta do repositório:
 
-<!-- rodar: shell -->
 ```bash
 make status
 ```
@@ -39,13 +38,13 @@ No navegador (no Windows, o do próprio Windows): **http://localhost:9222**. Na 
 
 ### 3. Rode as células, em ordem
 
-Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem decide e grava a resposta (a célula `registrar(5, ...)`).
+Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem faz a conta e decide: troque cada `None` (ou lista vazia) da célula pela sua resposta e rode a célula, que grava com `registrar(5, ...)`.
 
 O que observar pelo caminho:
 
 | Seção | O que observar |
 |---|---|
-| 5.1 | uma categoria muito acima das outras no aumento da devolução |
+| 5.1 | a alta quebrada por forma de pagamento, e depois as suas quebras |
 | 5.2 | as categorias mais presentes nos pedidos (cestas) |
 
 ## ✅ Como saber que deu certo
@@ -56,14 +55,12 @@ Você terminou quando consegue responder, sem olhar:
 * Em que dimensão a alta se concentra?
 * Por que a média geral escondia isso?
 
-A sua resposta fica gravada quando a célula `registrar(5, ...)` roda sem erro. A conferência compara o que você gravou com o que os dados dizem.
+A sua resposta fica gravada quando a célula «Sua vez», já preenchida, mostra **Resposta gravada**. Rodar o notebook sem preencher não grava nada. A conferência compara o que você gravou com o que os dados dizem.
 
-<!-- teste: make testar-trilha args="--notebook 05" -->
 ## ✔️ Confira a etapa 5
 
 Antes, **salve o notebook** no JupyterLab (`Ctrl + S`). No terminal:
 
-<!-- rodar: shell -->
 ```bash
 make conferir e=5
 ```
