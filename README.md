@@ -53,7 +53,8 @@ de modelar** — a parte que decide se o modelo vai funcionar na vida real.
 
 1. **Cada etapa é um notebook guiado.** Ele explica, mostra o dado e pede uma decisão. Como
    esta disciplina vem **antes** da de Python, os notebooks já vêm bem montados: você
-   completa pouco código, lê, decide e **grava a resposta** (a célula `registrar(...)`).
+   completa pouco código, lê, decide e **grava a resposta** (a célula `registrar(...)`). A
+   célula «Sua vez» vem com `None`: rodar o notebook sem preencher não aprova a etapa.
 2. **Toda etapa termina com uma prova.** `make conferir e=N` compara a sua resposta com o
    que os dados dizem. Se não bater, diz o que falta e dá uma dica — nunca o número pronto.
 3. **Dois comandos dizem onde você está.** `make status` (onde parei?) e `make conferir e=N`

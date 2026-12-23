@@ -11,24 +11,24 @@ em [`dw.dbml`](./dw.dbml)) e é achatada no schema `loja` pelo passo `carga/eda/
 
 ## `loja.pedidos` — uma linha por pedido
 
-| Coluna | O que é | Existe na hora da compra? |
-|---|---|---|
-| `id_pedido` | chave do pedido | sim |
-| `dt_venda` | data da compra | sim |
-| `id_cliente` | cliente | sim |
-| `uf` | UF de destino | sim |
-| `canal` | canal de compra (`app_novo`, `web`, `loja_fisica`) | sim |
-| `idade` | idade do cliente (pode faltar — o app novo não pedia) | sim |
-| `categoria` | categoria do pedido (do item de maior valor) | sim |
-| `transportadora` | quem entregou (pode faltar) | sim |
-| `forma_pagamento` | forma de pagamento | sim |
-| `valor_total` | valor do pedido (há erros de digitação plantados) | sim |
-| `peso_kg` | peso do pedido | sim |
-| `dias_atraso` | atraso na entrega, em dias | **não** — só depois da entrega |
-| `status` | situação final do pedido | **não** — é o desfecho |
-| `devolvido` | **o alvo**: o pedido voltou? | é o que se quer prever |
-| `dt_devolucao` | data da devolução (se houve) | **não** |
-| `motivo_devolucao` | motivo da devolução (se houve) | **não** |
+| Coluna | O que é |
+|---|---|
+| `id_pedido` | chave do pedido |
+| `dt_venda` | data da compra |
+| `id_cliente` | cliente |
+| `uf` | UF de destino |
+| `canal` | canal de compra (`app_novo`, `web`, `loja_fisica`) |
+| `idade` | idade do cliente |
+| `categoria` | categoria do pedido (do item de maior valor) |
+| `transportadora` | quem entregou |
+| `forma_pagamento` | forma de pagamento |
+| `valor_total` | valor do pedido (há erros de digitação plantados) |
+| `peso_kg` | peso do pedido |
+| `dias_atraso` | atraso na entrega, em dias |
+| `status` | situação do pedido |
+| `devolvido` | **o alvo**: o pedido voltou? |
+| `dt_devolucao` | data da devolução (se houve) |
+| `motivo_devolucao` | motivo da devolução (se houve) |
 
 ## `loja.itens` — uma linha por item
 

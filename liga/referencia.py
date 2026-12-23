@@ -6,19 +6,20 @@ A conferencia (liga/conferir.py) compara a SUA resposta gravada com o que
 estas funcoes calculam da propria base. Como a base e deterministica, a resposta certa e
 sempre a mesma - mas ela e CALCULADA dos dados, nunca uma constante solta.
 
-As etapas de decisao (6, 7, 8) nao tem um numero a calcular: a resposta e uma
-decisao de projeto, e a referencia dela e a lista aqui embaixo.
+As respostas que sao uma decisao (um nome de coluna, uma lista) nao tem um numero
+a calcular. Delas fica aqui so o resumo (sha256): da para conferir a sua resposta,
+e nao da para ler a certa.
 """
 from liga.banco import valor
 
 FOTO = "2026-09-01"          # o "hoje" da base (fixo em toda a Jornada)
 RECORTE = "2026-07-18"       # inicio do periodo recente (os ultimos 45 dias)
 
-# etapa 7: colunas que so existem DEPOIS da compra (vazamento de informacao)
-VAZAMENTOS = ["dias_atraso", "dt_devolucao", "motivo_devolucao", "status"]
-
-# etapa 8: das sugestoes da IA (ia/sugestoes.md), as que os dados NAO sustentam
-IA_REJEITADAS = ["C2", "C3"]
+# resumos das decisoes (nomes em minusculas; as listas, em ordem alfabetica)
+COLUNA_PLANTADA = "sha256:0534f7243b91de62345c5f82646276516158b90469561ac3bfe364eb423ffc88"
+COLUNA_DO_RECORTE = "sha256:01da6a6ca507b49848407f30d265926a2ed863d3327efa142368d8fc0780193a"
+VAZAMENTOS = "sha256:4c6cbbca87b3c57de42bbb5f85129a246c29e97923cc37f2a866cfec7e3192a8"      # etapa 7
+IA_REJEITADAS = "sha256:538a2125162ce9bcb9c20baaf6f4e57b1320e1180865d917671c4c7a43cd6bd3"   # etapa 8
 
 
 def _num(consulta):
@@ -37,7 +38,7 @@ def etapa2():
     pct = _num("SELECT round(100.0*avg((idade IS NULL)::int), 1) FROM loja.pedidos")
     seg = valor("SELECT canal FROM loja.pedidos GROUP BY canal "
                 "ORDER BY avg((idade IS NULL)::int) DESC, canal LIMIT 1")
-    return {"coluna_mais_ausente": "idade", "pct_ausente": pct, "segmento": seg}
+    return {"coluna_mais_ausente": COLUNA_PLANTADA, "pct_ausente": pct, "segmento": seg}
 
 
 def etapa3():
@@ -72,11 +73,11 @@ def etapa5():
             FROM loja.pedidos WHERE categoria IS NOT NULL
             GROUP BY categoria) x
         ORDER BY (coalesce(r_rec,0) - coalesce(r_ant,0)) DESC, categoria LIMIT 1""" % (RECORTE, RECORTE))
-    return {"segmento_responsavel": seg, "recorte": "categoria"}
+    return {"segmento_responsavel": seg, "recorte": COLUNA_DO_RECORTE}
 
 
 def etapa6():
-    return {"variavel_candidata": "categoria", "n_hipoteses": 3}
+    return {"variavel_candidata": COLUNA_DO_RECORTE, "n_hipoteses": 3}
 
 
 def etapa7():

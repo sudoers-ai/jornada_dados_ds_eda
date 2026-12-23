@@ -21,27 +21,30 @@ df["dev"] = df["devolvido"].astype(int)
 corr = df["valor_total"].corr(df["dev"])
 round(corr, 3)
 === md
-Perto de zero. Um olhar apressado concluiria: "o valor não tem nada a ver com a
-devolução". Errado. Vamos **binar** o valor e olhar a taxa por faixa.
+O que esse número diz sobre a relação linear? Não conclua ainda que "o valor não tem nada
+a ver com a devolução": Pearson só enxerga linha reta. Vamos **binar** o valor, cortando
+em faixas.
 === code
 faixa = pd.cut(df["valor_total"], bins=[0, 10000, 40000, 10**12], right=False,
                labels=["baixo", "medio", "alto"])
-taxa_por_faixa = df.assign(faixa=faixa).groupby("faixa", observed=True)["dev"].mean().mul(100).round(1)
-taxa_por_faixa.to_frame("% devolução")
-=== code
-taxa_por_faixa.plot(kind="bar", title="% de devolução por faixa de valor", rot=0,
-                    legend=False, figsize=(5, 3));
+faixa.value_counts()
 === md
-> **Sua vez.** A relação é em **U**: pedidos muito baratos e muito caros devolvem mais; o
-> **meio** é o fundo do poço. A correlação linear não via isso. Qual faixa devolve **menos**?
+> **Sua vez.** Calcule a taxa de devolução (%) de cada faixa (junte `faixa` ao `df`, agrupe
+> e tire a média de `dev`) e, se quiser, desenhe o gráfico. Depois decida duas coisas: a
+> correlação linear é fraca? Qual faixa devolve **menos**?
 
-Grave se a correlação linear é fraca e qual faixa devolve menos:
+Troque cada `None` e rode a célula para gravar:
 === code
-bin_menor = str(taxa_por_faixa.idxmin())
-registrar(4, corr_fraca=bool(abs(corr) < 0.08), bin_menor_devolucao=bin_menor)
+# Sua vez: a taxa de devolução por faixa e as duas decisões
+taxa_por_faixa = None       # a taxa de devolução (%) em cada faixa
+corr_fraca = None           # True se a correlação linear é fraca, False se é forte
+bin_menor_devolucao = None  # "baixo", "medio" ou "alto": a faixa que menos devolve
+
+print(taxa_por_faixa)
+registrar(4, corr_fraca=corr_fraca, bin_menor_devolucao=bin_menor_devolucao)
 === code
 conferir(4)
 === md
-✅ **Etapa 4 concluída.** Você viu uma relação não linear que a correlação escondia.
+✅ Com o `conferir(4)` verde, a etapa 4 está concluída: você olhou além da correlação linear.
 
 ➡️ Continue em **`05_segmentos_e_cestas.ipynb`**.

@@ -10,22 +10,24 @@ import pandas as pd
 import matplotlib
 from liga import sql, registrar, conferir
 === md
-## 5.1 A alta, quebrada por categoria
+## 5.1 A alta, quebrada por grupo
 
-Comparamos a taxa recente (últimos 45 dias) com a anterior, **por categoria** de produto.
+Comparamos a taxa recente (últimos 45 dias) com a anterior, **grupo a grupo**. O exemplo
+quebra por forma de pagamento:
 === code
-df = sql("SELECT categoria, dt_venda, devolvido FROM loja.pedidos WHERE categoria IS NOT NULL")
+df = sql("SELECT forma_pagamento, categoria, canal, uf, transportadora, dt_venda, devolvido FROM loja.pedidos")
 df["dt_venda"] = pd.to_datetime(df["dt_venda"])
 df["dev"] = df["devolvido"].astype(int)
-rec = df[df["dt_venda"] >= pd.Timestamp("2026-07-18")].groupby("categoria")["dev"].mean()
-ant = df[df["dt_venda"] < pd.Timestamp("2026-07-18")].groupby("categoria")["dev"].mean()
+rec = df[df["dt_venda"] >= pd.Timestamp("2026-07-18")].groupby("forma_pagamento")["dev"].mean()
+ant = df[df["dt_venda"] < pd.Timestamp("2026-07-18")].groupby("forma_pagamento")["dev"].mean()
 delta = (rec.reindex(ant.index).fillna(0) - ant.fillna(0)).mul(100).round(1).sort_values(ascending=False)
 delta.to_frame("alta (pontos %)")
 === code
-delta.head(6).plot(kind="bar", title="aumento da devolução por categoria (pontos %)",
+delta.head(6).plot(kind="bar", title="aumento da devolução por forma de pagamento (pontos %)",
                    rot=30, legend=False, figsize=(7, 3));
 === md
-Uma categoria está muito acima das outras: é ela que puxa a média geral para cima.
+Compare o tamanho das barras: quando um grupo sobe muito mais que os outros, é ele que puxa
+a média geral.
 === md
 ## 5.2 As cestas (o que vem junto)
 
@@ -40,16 +42,21 @@ ORDER BY itens DESC
 LIMIT 5
 """)
 === md
-> **Sua vez.** A alta não é geral: ela se concentra numa **categoria**. Qual é o segmento
-> responsável (o topo do gráfico)?
+> **Sua vez.** Repita a comparação da seção 5.1 para os outros atributos (`categoria`,
+> `canal`, `uf`, `transportadora`). A alta não é geral: em qual deles ela se concentra, e
+> em qual grupo?
 
-Grave o segmento e o recorte:
+Grave o **nome da coluna** (o recorte) e o **grupo** responsável. Troque cada `None` e rode
+a célula:
 === code
-segmento = delta.index[0]
-registrar(5, segmento_responsavel=segmento, recorte="categoria")
+# Sua vez: repita a comparação por outros atributos e ache quem puxou a alta
+recorte = None               # o nome da coluna em que a alta se concentra, entre aspas
+segmento_responsavel = None  # o grupo dessa coluna que puxou a alta, entre aspas
+
+registrar(5, segmento_responsavel=segmento_responsavel, recorte=recorte)
 === code
 conferir(5)
 === md
-✅ **Etapa 5 concluída.** Você achou o segmento que explica a alta.
+✅ Com o `conferir(5)` verde, a etapa 5 está concluída: você achou o segmento que explica a alta.
 
 ➡️ Continue em **`06_hipoteses.ipynb`**.

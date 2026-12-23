@@ -17,16 +17,16 @@ analítica: tem um **indicador** (a taxa) e um **critério** de resposta.
 **Perfilamento.** Olhar, coluna por coluna, o tipo, a cardinalidade e o que falta.
 
 **Ausência com padrão (MAR/MNAR).** Dado que falta raramente falta ao acaso. Quando a
-ausência é **explicada por outra coluna** (a idade some no canal `app_novo`), preencher com
-a média engana a análise: quem não tem idade não é um cliente "médio".
+ausência é **explicada por outra coluna**, preencher com a média engana a análise: quem não
+tem o dado não é um cliente "médio".
 
 **Outlier × erro.** Um valor extremo pode ser **erro** (impossível: valor negativo — tem de
 sair) ou **caso raro legítimo** (um móvel caro — tem de ficar). Quem decide é a regra de
 negócio, não o histograma.
 
 **Relação não linear.** Duas variáveis podem ter correlação de Pearson perto de zero e,
-ainda assim, estarem muito relacionadas — em curva. A devolução × valor é um **U**: baixos
-e altos devolvem mais; o meio, menos.
+ainda assim, estarem muito relacionadas — em curva. Por isso vale olhar a taxa por faixa de
+valor, e não só o coeficiente.
 
 **Segmento.** Um recorte dos dados (uma categoria, uma UF, um canal). A média geral esconde
 qual segmento puxou um número para cima.

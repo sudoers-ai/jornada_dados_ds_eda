@@ -45,13 +45,13 @@ ETAPAS = {
         "campos": {
             "coluna_mais_ausente": {"tipo": "texto",
                 "rotulo": "a coluna com ausência PLANTADA",
-                "dica": "a idade: metade dos pedidos está sem ela"},
+                "dica": "compare a tabela da seção 2.1 e descarte o que fica vazio por um motivo estrutural"},
             "pct_ausente": {"tipo": "num", "tol": 0.5,
-                "rotulo": "quanto da idade está ausente (%)",
-                "dica": "100 * média de (idade IS NULL)"},
+                "rotulo": "quanto dessa coluna está ausente (%)",
+                "dica": "a fração de linhas vazias na coluna, vezes 100"},
             "segmento": {"tipo": "texto",
                 "rotulo": "o segmento que explica a ausência",
-                "dica": "agrupe por canal e veja onde a idade some: a ausência não é ao acaso"},
+                "dica": "quebre o vazio por um atributo do pedido e veja onde ele se concentra: a ausência não é ao acaso"},
         },
     },
     3: {
@@ -65,7 +65,7 @@ ETAPAS = {
                 "dica": "valor_total <= 0, peso_kg <= 0 ou valor absurdo: são erros, não outliers"},
             "qtd_raros_legitimos": {"tipo": "num", "tol": 0,
                 "rotulo": "quantos casos raros legítimos (a manter)",
-                "dica": "pedidos caros de verdade (valor_total entre 3000 e 1000000): raros, mas reais"},
+                "dica": "pedidos caros de verdade (valor_total de 50.000 a 1.000.000): raros, mas reais"},
         },
     },
     4: {
@@ -79,7 +79,7 @@ ETAPAS = {
                 "dica": "corr(valor_total, devolvido) fica perto de zero — e mesmo assim há relação"},
             "bin_menor_devolucao": {"tipo": "texto",
                 "rotulo": "a faixa de valor que MENOS devolve",
-                "dica": "faixas baixo (<50), medio e alto (>=1500): a relação é em U, o meio é o fundo"},
+                "dica": "faixas baixo (abaixo de 10.000), medio e alto (40.000 ou mais): compare a taxa de cada uma"},
         },
     },
     5: {
@@ -90,10 +90,10 @@ ETAPAS = {
         "campos": {
             "segmento_responsavel": {"tipo": "texto",
                 "rotulo": "o segmento que explica a alta",
-                "dica": "compare a taxa recente com a anterior POR categoria: uma delas disparou"},
+                "dica": "compare a taxa recente com a anterior grupo a grupo: um deles disparou"},
             "recorte": {"tipo": "texto",
                 "rotulo": "a dimensão em que a alta se concentra",
-                "dica": "é a categoria do pedido"},
+                "dica": "quebre por categoria, canal, UF e transportadora: em qual a diferença salta? grave o nome da coluna"},
         },
     },
     6: {
@@ -104,7 +104,7 @@ ETAPAS = {
         "campos": {
             "variavel_candidata": {"tipo": "texto",
                 "rotulo": "a principal variável candidata",
-                "dica": "a que mais separou a devolução nas etapas anteriores"},
+                "dica": "o nome da coluna que mais separou a devolução nas etapas anteriores"},
             "n_hipoteses": {"tipo": "min", "minimo": 3,
                 "rotulo": "quantas hipóteses você registrou (mínimo 3)",
                 "dica": "cada hipótese precisa de dado, recorte e indicador"},

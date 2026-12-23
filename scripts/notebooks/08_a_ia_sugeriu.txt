@@ -23,7 +23,7 @@ rec = round(100 * ele[ele["dt_venda"] >= pd.Timestamp("2026-07-18")]["dev"].mean
 ant = round(100 * ele[ele["dt_venda"] < pd.Timestamp("2026-07-18")]["dev"].mean(), 1)
 print("Eletronicos recente:", rec, "%   antes:", ant, "%")
 === md
-Recente bem acima do anterior: **C1 se sustenta** (é o que você viu na etapa 5).
+Compare os dois períodos: a sugestão se sustenta?
 === md
 ## C2 — Clientes sem idade devolvem mais?
 === code
@@ -31,31 +31,35 @@ com_idade = round(100 * df[df["idade"].notna()]["dev"].mean(), 1)
 sem_idade = round(100 * df[df["idade"].isna()]["dev"].mean(), 1)
 print("com idade:", com_idade, "%   sem idade:", sem_idade, "%   geral:", geral, "%")
 === md
-As duas taxas são praticamente iguais à geral: a falta de idade é um problema de
-**cadastro** (etapa 2), não um sinal de devolução. **C2 é rejeitada.**
+Compare as duas taxas com a geral: a falta de idade muda a devolução?
 === md
 ## C3 — A Barato Fretes causa a alta?
 === code
 (df.assign(dev=df["dev"]).groupby("transportadora")["dev"].mean().mul(100).round(1)
    .sort_values(ascending=False).to_frame("% devolução"))
 === md
-A devolução é parecida entre transportadoras: a Barato Fretes atrasa mais, mas não devolve
-mais. **C3 é rejeitada.**
+A Barato Fretes devolve muito mais que as outras transportadoras?
 === md
 ## C4 — Pedidos baratos devolvem acima da média?
 === code
 baratos = round(100 * df[(df["valor_total"] > 0) & (df["valor_total"] < 50)]["dev"].mean(), 1)
 print("baratos (< R$ 50):", baratos, "%   geral:", geral, "%")
 === md
-Acima da geral: **C4 se sustenta** (a ponta baixa do U da etapa 4).
+Compare a taxa dos baratos com a geral.
 
-> **Sua vez.** Das quatro sugestões, quais os dados **rejeitam**? Grave os códigos
-> (separados por vírgula):
+> **Sua vez.** Das quatro sugestões, quais os dados **rejeitam**?
+
+Troque o `None` por uma lista com os códigos (de C1 a C4), cada um entre aspas, e rode a
+célula:
 === code
-registrar(8, ia_rejeitadas=["C2", "C3"])
+# Sua vez: os códigos das sugestões que os dados não sustentam
+ia_rejeitadas = None  # uma lista de códigos
+
+registrar(8, ia_rejeitadas=ia_rejeitadas)
 === code
 conferir(8)
 === md
-✅ **Etapa 8 concluída.** Você separou o padrão real do padrão inventado, com número.
+✅ Com o `conferir(8)` verde, a etapa 8 está concluída: você separou o padrão real do
+padrão inventado, com número.
 
 ➡️ Continue em **`09_notebook_reproduzivel.ipynb`**.

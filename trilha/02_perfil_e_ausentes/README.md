@@ -12,7 +12,7 @@
 
 Antes de explicar qualquer coisa, você precisa saber **em que confiar**. O perfilamento olha tipo, cardinalidade e, sobretudo, **o que falta**.
 
-Dado que falta nunca falta ao acaso: a idade some num padrão (um canal de compra). Descobrir o padrão é o que separa "preencher com a média" (errado) de tratar a ausência direito.
+Dado que falta quase nunca falta ao acaso: ele some num padrão. Descobrir o padrão é o que separa "preencher com a média" (errado) de tratar a ausência direito.
 
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
@@ -41,24 +41,24 @@ No navegador (no Windows, o do próprio Windows): **http://localhost:9222**. Na 
 
 ### 3. Rode as células, em ordem
 
-Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem decide e grava a resposta (a célula `registrar(2, ...)`).
+Clique na primeira célula de código e aperte **`Shift + Enter`**. Repita até o fim, **lendo o texto entre as células**. Onde aparecer **Sua vez**, é você quem faz a conta e decide: troque cada `None` (ou lista vazia) da célula pela sua resposta e rode a célula, que grava com `registrar(2, ...)`.
 
 O que observar pelo caminho:
 
 | Seção | O que observar |
 |---|---|
-| 2.1 | a idade com cerca de metade dos valores ausentes |
-| 2.2 | a ausência concentrada num canal, no gráfico |
+| 2.1 | quais colunas têm vazios, e quais se explicam pela própria estrutura |
+| 2.2 | como um vazio se quebra por grupo, e depois a sua quebra |
 
 ## ✅ Como saber que deu certo
 
 Você terminou quando consegue responder, sem olhar:
 
 * Qual coluna tem a ausência plantada?
-* A ausência da idade é aleatória ou tem padrão?
-* Por que preencher a idade com a média enganaria a análise?
+* A ausência é aleatória ou tem padrão?
+* Por que preencher essa coluna com a média enganaria a análise?
 
-A sua resposta fica gravada quando a célula `registrar(2, ...)` roda sem erro. A conferência compara o que você gravou com o que os dados dizem.
+A sua resposta fica gravada quando a célula «Sua vez», já preenchida, mostra **Resposta gravada**. Rodar o notebook sem preencher não grava nada. A conferência compara o que você gravou com o que os dados dizem.
 
 <!-- teste: make testar-trilha args="--notebook 02" -->
 ## ✔️ Confira a etapa 2

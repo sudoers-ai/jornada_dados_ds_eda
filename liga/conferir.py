@@ -8,6 +8,7 @@ A prova de cada etapa: compara a SUA resposta gravada com o que os dados dizem.
 A conferencia NUNCA entrega o numero certo: ela diz que ainda nao bate e da
 uma dica.
 """
+import hashlib
 import sys
 
 from liga import achados, referencia
@@ -27,8 +28,18 @@ def _conjunto(texto):
     return {p.strip().lower() for p in str(texto).split(",") if p.strip()}
 
 
+def _resumo(tipo, texto):
+    if tipo == "conjunto":
+        limpo = ",".join(sorted(_conjunto(texto)))
+    else:
+        limpo = str(texto).strip().lower()
+    return "sha256:" + hashlib.sha256(limpo.encode("utf-8")).hexdigest()
+
+
 def _bate(spec, gravado, esperado):
     tipo = spec["tipo"]
+    if str(esperado).startswith("sha256:"):          # decisao: so o resumo fica no curso
+        return _resumo(tipo, gravado) == esperado
     try:
         if tipo == "num":
             return abs(_num(gravado) - float(esperado)) <= spec.get("tol", 0)
@@ -73,7 +84,9 @@ def examinar(etapa):
         valor = gravado.get(campo)
         if valor is None or str(valor).strip() == "":
             erro("falta gravar: %s" % rotulo,
-                 "no notebook da etapa: registrar(%d, %s=...)" % (etapa, campo))
+                 "preencha a célula «Sua vez» de notebooks/%s.ipynb (registrar(%d, %s=...))"
+                 % (ETAPAS[etapa]["notebook"], etapa, campo),
+                 "e rode a célula")
             continue
         if _bate(spec, valor, esperado[campo]):
             ok("%s: %s" % (rotulo, valor))
