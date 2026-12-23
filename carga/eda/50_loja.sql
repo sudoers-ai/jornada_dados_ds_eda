@@ -9,10 +9,7 @@
 -- vem de uma funcao hash da propria chave do pedido (loja.u), nunca de random().
 -- A foto e fixa em 2026-09-01, como no resto da Jornada.
 --
--- As anomalias plantadas (ausencia por canal, erros de digitacao, relacao em
--- U, a alta concentrada num segmento) existem DE PROPOSITO: sao o que o aluno
--- precisa achar. Quem mantem o repositorio le aqui como foram plantadas; o
--- aluno nunca precisa deste arquivo.
+-- Arquivo de quem mantem o repositorio; o aluno nunca precisa dele.
 -- ==========================================================================
 DROP SCHEMA IF EXISTS loja CASCADE;
 CREATE SCHEMA loja;
@@ -78,7 +75,6 @@ ALTER TABLE loja.pedidos ADD PRIMARY KEY (id_pedido);
 
 -- --------------------------------------------------------------------------
 -- 2) Canal de compra (sintetico, deterministico por pedido)
---    ~metade "app_novo", o resto web e loja fisica.
 -- --------------------------------------------------------------------------
 UPDATE loja.pedidos SET canal = CASE
     WHEN loja.u('canal', id_pedido) < 0.50 THEN 'app_novo'
@@ -87,21 +83,12 @@ UPDATE loja.pedidos SET canal = CASE
 END;
 
 -- --------------------------------------------------------------------------
--- 3) PLANTIO 1 - ausencia com padrao (etapa 2)
---    A idade so nao foi coletada no "app_novo" (o app novo nao pedia a data de
---    nascimento). Metade das idades fica vazia, mas NAO ao acaso: a ausencia e
---    explicada pelo canal. E o padrao que o aluno tem que achar.
+-- 3) Ajuste 1
 -- --------------------------------------------------------------------------
 UPDATE loja.pedidos SET idade = NULL WHERE canal = 'app_novo';
 
 -- --------------------------------------------------------------------------
--- 4) PLANTIO 2 - o rotulo de devolucao (etapas 1, 4 e 5)
---    Probabilidade de devolucao:
---      * em U pelo valor: pedidos muito baratos e muito caros devolvem mais
---        que os do meio (relacao NAO linear - etapa 4);
---      * com uma ALTA recente concentrada em Eletronicos nos ultimos 45 dias
---        (o segmento que explica a subida - etapa 5; e a subida geral - etapa 1).
---    Calculado sobre o valor LIMPO, antes de plantar os erros de digitacao.
+-- 4) O rotulo de devolucao (calculado antes do ajuste 2)
 -- --------------------------------------------------------------------------
 UPDATE loja.pedidos SET devolvido = (
     loja.u('dev', id_pedido) < (
@@ -121,17 +108,14 @@ UPDATE loja.pedidos SET
                             ELSE NULL END;
 
 -- --------------------------------------------------------------------------
--- 5) PLANTIO 3 - erros de digitacao (etapa 3)
---    Alguns pedidos entraram com valor NEGATIVO e outros com peso ZERO: erros
---    de verdade, que precisam SAIR da analise. Diferente dos pedidos caros e
---    raros (moveis, eletronicos de alto valor), que sao legitimos e FICAM.
+-- 5) Ajuste 2
 -- --------------------------------------------------------------------------
 UPDATE loja.pedidos SET valor_total = -valor_total      WHERE loja.u('errval', id_pedido) < 0.0016;
 UPDATE loja.pedidos SET valor_total = 9999999.99         WHERE loja.u('errhi', id_pedido) < 0.0009;
 UPDATE loja.pedidos SET peso_kg = 0                      WHERE loja.u('errpeso', id_pedido) < 0.0012;
 
 -- --------------------------------------------------------------------------
--- 6) Os itens de cada pedido (para a analise de cestas - etapa 5)
+-- 6) Os itens de cada pedido (para a analise de cestas)
 -- --------------------------------------------------------------------------
 CREATE TABLE loja.itens AS
 SELECT f.id_pedido,

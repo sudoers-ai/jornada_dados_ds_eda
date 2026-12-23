@@ -9,7 +9,7 @@ modelagem testar. Uma hipótese só vale se tiver três coisas: um **dado** (ond
 === code
 import pandas as pd
 import matplotlib
-from liga import sql, registrar, conferir
+from liga import sql, registrar, conferir, contar_hipoteses
 === md
 ## 6.1 O que você já descobriu
 
@@ -28,6 +28,9 @@ Escreva pelo menos **três** hipóteses para a modelagem testar, no formato
 2. **A devolução muda de estado para estado.** Dado: `uf`. Recorte: últimos 45 dias.
    Indicador: taxa de devolução por UF.
 
+Em cada frase, escreva as três partes, «Dado: ... Recorte: ... Indicador: ...» (ou separe as
+três com «;»). Frase repetida ou sem uma das partes não conta.
+
 Escreva as suas três na lista e aponte a **variável candidata** principal: a coluna que,
 pelo que você viu, mais separou a devolução.
 === code
@@ -36,7 +39,7 @@ hipoteses = []               # uma frase por hipótese, entre aspas, separadas p
 variavel_candidata = None    # o nome da coluna, entre aspas
 
 registrar(6, variavel_candidata=variavel_candidata,
-          n_hipoteses=len([h for h in hipoteses if h.strip()]) or None)
+          n_hipoteses=contar_hipoteses(hipoteses) or None)
 === code
 conferir(6)
 === md

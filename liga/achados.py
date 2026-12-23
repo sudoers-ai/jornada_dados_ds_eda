@@ -47,6 +47,8 @@ def registrar(etapa, **respostas):
 
     Com um campo ainda sem preencher, nada e gravado: o que voce ja tinha fica."""
     etapa = int(etapa)
+    # lista do NumPy ou do pandas (array, Index, Series) vira lista comum
+    respostas = {k: v.tolist() if hasattr(v, "tolist") else v for k, v in respostas.items()}
     faltam = [k for k, v in respostas.items() if _vazio(v)]
     if faltam:
         print("⬜ Falta preencher na célula «Sua vez»: %s. Nada foi gravado." % ", ".join(faltam))

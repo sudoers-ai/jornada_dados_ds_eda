@@ -9,4 +9,4 @@
   antes."**
 - **C2 — "Clientes sem idade cadastrada devolvem mais que os demais."**
 - **C3 — "A transportadora Barato Fretes é a causa da alta de devoluções."**
-- **C4 — "Pedidos muito baratos (abaixo de R$ 50) devolvem acima da média geral."**
+- **C4 — "Pedidos baratos (abaixo de R$ 10.000) devolvem acima da média geral."**

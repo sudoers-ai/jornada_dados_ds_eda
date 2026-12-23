@@ -27,7 +27,6 @@ Uma hipótese só vale com três coisas: **dado** (onde olhar), **recorte** (qua
 
 No terminal (no Windows, o do **Ubuntu**), na pasta do repositório:
 
-<!-- rodar: shell -->
 ```bash
 make status
 ```
@@ -47,7 +46,7 @@ O que observar pelo caminho:
 | Seção | O que observar |
 |---|---|
 | 6.1 | o resumo do que você já descobriu |
-| 6.2 | as três hipóteses, cada uma com dado, recorte e indicador |
+| 6.2 | as três hipóteses, sem repetir, cada uma como «Dado: ... Recorte: ... Indicador: ...» |
 
 ## ✅ Como saber que deu certo
 
@@ -59,12 +58,10 @@ Você terminou quando consegue responder, sem olhar:
 
 A sua resposta fica gravada quando a célula «Sua vez», já preenchida, mostra **Resposta gravada**. Rodar o notebook sem preencher não grava nada. A conferência compara o que você gravou com o que os dados dizem.
 
-<!-- teste: make testar-trilha args="--notebook 06" -->
 ## ✔️ Confira a etapa 6
 
 Antes, **salve o notebook** no JupyterLab (`Ctrl + S`). No terminal:
 
-<!-- rodar: shell -->
 ```bash
 make conferir e=6
 ```

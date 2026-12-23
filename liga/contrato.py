@@ -107,7 +107,7 @@ ETAPAS = {
                 "dica": "o nome da coluna que mais separou a devolução nas etapas anteriores"},
             "n_hipoteses": {"tipo": "min", "minimo": 3,
                 "rotulo": "quantas hipóteses você registrou (mínimo 3)",
-                "dica": "cada hipótese precisa de dado, recorte e indicador"},
+                "dica": "cada hipótese, sem repetir, precisa de «Dado: ... Recorte: ... Indicador: ...»"},
         },
     },
     7: {

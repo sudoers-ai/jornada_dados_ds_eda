@@ -20,8 +20,9 @@ df = sql("SELECT * FROM loja.pedidos")
 (df.isna().mean() * 100).round(1).sort_values(ascending=False).to_frame("% ausente")
 === md
 Compare a tabela com o que cada coluna significa. Há colunas vazias por um motivo
-**estrutural**: só existe data e motivo de devolução para pedido devolvido, e pedido que
-não foi entregue não tem atraso. Uma das colunas falta por **outro** motivo: é uma
+**estrutural**: só existe data e motivo de devolução para pedido devolvido, pedido que
+não foi entregue não tem atraso, e a transportadora só é definida no despacho (pedido que
+não saiu não tem nenhuma). Uma das colunas falta por **outro** motivo: é uma
 ausência plantada, e tem um padrão.
 === md
 ## 2.2 A ausência tem padrão?

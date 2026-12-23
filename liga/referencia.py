@@ -6,9 +6,9 @@ A conferencia (liga/conferir.py) compara a SUA resposta gravada com o que
 estas funcoes calculam da propria base. Como a base e deterministica, a resposta certa e
 sempre a mesma - mas ela e CALCULADA dos dados, nunca uma constante solta.
 
-As respostas que sao uma decisao (um nome de coluna, uma lista) nao tem um numero
-a calcular. Delas fica aqui so o resumo (sha256): da para conferir a sua resposta,
-e nao da para ler a certa.
+Algumas respostas que sao uma decisao (um nome de coluna, uma lista) ficam aqui
+so como resumo (sha256), para nao aparecerem escritas no curso. Um resumo confere
+a resposta; quem resolve a etapa a encontra nos dados.
 """
 from liga.banco import valor
 
@@ -18,7 +18,9 @@ RECORTE = "2026-07-18"       # inicio do periodo recente (os ultimos 45 dias)
 # resumos das decisoes (nomes em minusculas; as listas, em ordem alfabetica)
 COLUNA_PLANTADA = "sha256:0534f7243b91de62345c5f82646276516158b90469561ac3bfe364eb423ffc88"
 COLUNA_DO_RECORTE = "sha256:01da6a6ca507b49848407f30d265926a2ed863d3327efa142368d8fc0780193a"
-VAZAMENTOS = "sha256:4c6cbbca87b3c57de42bbb5f85129a246c29e97923cc37f2a866cfec7e3192a8"      # etapa 7
+# etapa 7: valem as duas listas, com e sem a transportadora (definida no despacho)
+VAZAMENTOS = ("sha256:4c6cbbca87b3c57de42bbb5f85129a246c29e97923cc37f2a866cfec7e3192a8",
+              "sha256:16e7041170b7b51ce79079553d0848b617298ffacfc2ad6186f76905f75c333e")
 IA_REJEITADAS = "sha256:538a2125162ce9bcb9c20baaf6f4e57b1320e1180865d917671c4c7a43cd6bd3"   # etapa 8
 
 

@@ -38,8 +38,9 @@ def _resumo(tipo, texto):
 
 def _bate(spec, gravado, esperado):
     tipo = spec["tipo"]
-    if str(esperado).startswith("sha256:"):          # decisao: so o resumo fica no curso
-        return _resumo(tipo, gravado) == esperado
+    aceitos = esperado if isinstance(esperado, tuple) else (esperado,)
+    if str(aceitos[0]).startswith("sha256:"):        # decisao: so o resumo fica no curso
+        return _resumo(tipo, gravado) in aceitos
     try:
         if tipo == "num":
             return abs(_num(gravado) - float(esperado)) <= spec.get("tol", 0)

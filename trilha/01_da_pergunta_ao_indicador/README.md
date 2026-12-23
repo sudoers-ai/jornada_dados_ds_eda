@@ -29,7 +29,6 @@ Sem isso, toda análise vira opinião. Com isso, os dados decidem.
 
 No terminal (no Windows, o do **Ubuntu**), na pasta do repositório:
 
-<!-- rodar: shell -->
 ```bash
 make status
 ```
@@ -62,12 +61,10 @@ Você terminou quando consegue responder, sem olhar:
 
 A sua resposta fica gravada quando a célula «Sua vez», já preenchida, mostra **Resposta gravada**. Rodar o notebook sem preencher não grava nada. A conferência compara o que você gravou com o que os dados dizem.
 
-<!-- teste: make testar-trilha args="--notebook 01" -->
 ## ✔️ Confira a etapa 1
 
 Antes, **salve o notebook** no JupyterLab (`Ctrl + S`). No terminal:
 
-<!-- rodar: shell -->
 ```bash
 make conferir e=1
 ```

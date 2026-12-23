@@ -27,7 +27,6 @@ Por isso, além do coeficiente, você vai olhar a taxa de devolução por faixa 
 
 No terminal (no Windows, o do **Ubuntu**), na pasta do repositório:
 
-<!-- rodar: shell -->
 ```bash
 make status
 ```
@@ -58,12 +57,10 @@ Você terminou quando consegue responder, sem olhar:
 
 A sua resposta fica gravada quando a célula «Sua vez», já preenchida, mostra **Resposta gravada**. Rodar o notebook sem preencher não grava nada. A conferência compara o que você gravou com o que os dados dizem.
 
-<!-- teste: make testar-trilha args="--notebook 04" -->
 ## ✔️ Confira a etapa 4
 
 Antes, **salve o notebook** no JupyterLab (`Ctrl + S`). No terminal:
 
-<!-- rodar: shell -->
 ```bash
 make conferir e=4
 ```

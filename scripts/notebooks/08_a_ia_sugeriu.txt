@@ -34,16 +34,21 @@ print("com idade:", com_idade, "%   sem idade:", sem_idade, "%   geral:", geral,
 Compare as duas taxas com a geral: a falta de idade muda a devolução?
 === md
 ## C3 — A Barato Fretes causa a alta?
+
+A sugestão fala da **alta**, então compare os dois períodos, como na C1, agora por
+transportadora:
 === code
-(df.assign(dev=df["dev"]).groupby("transportadora")["dev"].mean().mul(100).round(1)
-   .sort_values(ascending=False).to_frame("% devolução"))
+periodo = (df["dt_venda"] >= pd.Timestamp("2026-07-18")).map({True: "recente", False: "antes"})
+(df.groupby(["transportadora", periodo.rename("periodo")])["dev"].mean().mul(100).round(1)
+   .unstack()[["antes", "recente"]])
 === md
-A Barato Fretes devolve muito mais que as outras transportadoras?
+Se a Barato Fretes fosse a causa, a devolução dela teria subido mais que a das outras.
+Foi o que aconteceu?
 === md
 ## C4 — Pedidos baratos devolvem acima da média?
 === code
-baratos = round(100 * df[(df["valor_total"] > 0) & (df["valor_total"] < 50)]["dev"].mean(), 1)
-print("baratos (< R$ 50):", baratos, "%   geral:", geral, "%")
+baratos = round(100 * df[(df["valor_total"] > 0) & (df["valor_total"] < 10_000)]["dev"].mean(), 1)
+print("baratos (< R$ 10.000):", baratos, "%   geral:", geral, "%")
 === md
 Compare a taxa dos baratos com a geral.
 

@@ -7,7 +7,7 @@ você **explora** um extrato já pronto, como ele chega na vida real: uma linha 
 com o rótulo de devolução já maturado.
 
 A base vem do Data Warehouse da Liga (o mesmo da disciplina de modelagem — o contrato está
-em [`dw.dbml`](./dw.dbml)) e é achatada no schema `loja` pelo passo `carga/eda/50_loja.sql`.
+em [`dw.dbml`](./dw.dbml)) e é achatada no schema `loja` durante a carga.
 
 ## `loja.pedidos` — uma linha por pedido
 
@@ -20,7 +20,7 @@ em [`dw.dbml`](./dw.dbml)) e é achatada no schema `loja` pelo passo `carga/eda/
 | `canal` | canal de compra (`app_novo`, `web`, `loja_fisica`) |
 | `idade` | idade do cliente |
 | `categoria` | categoria do pedido (do item de maior valor) |
-| `transportadora` | quem entregou |
+| `transportadora` | quem entrega; é definida no despacho, quando o pedido entra no caminhão (pedido ainda não enviado vem sem) |
 | `forma_pagamento` | forma de pagamento |
 | `valor_total` | valor do pedido (há erros de digitação plantados) |
 | `peso_kg` | peso do pedido |
