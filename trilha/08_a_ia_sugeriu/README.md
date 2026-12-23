@@ -76,7 +76,9 @@ Conferindo a etapa 8 - A IA sugeriu (trilha/08_a_ia_sugeriu/README.md)
 ✅ Etapa 8 conferida. Roteiro seguinte: ../09_notebook_reproduzivel/README.md
 ```
 
-Cada ❌ diz o que falta e dá uma dica — nunca o número pronto. Travou mesmo? `make gabarito e=8` grava a resposta pronta (ela serve para destravar; o aprendizado é chegar nela sozinho).
+Cada ❌ diz o que falta e dá uma dica — nunca o número pronto.
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=8` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## 🆘 Se deu errado
 

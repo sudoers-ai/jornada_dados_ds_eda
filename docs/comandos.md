@@ -21,7 +21,6 @@ Todo comando da disciplina começa com `make`. Cada um é um atalho para `docker
 |---|---|
 | `make conferir e=2` | fiz certo? confere a etapa 2, item por item (de 0 a 9) |
 | `make progresso` | o seu placar (o mesmo do `progresso()` no notebook) |
-| `make gabarito e=2` | grava a resposta pronta da etapa 2 (para destravar) |
 | `make refazer e=2` | apaga os seus achados da etapa 2 para refazer |
 
 ## Os chamados do dia a dia

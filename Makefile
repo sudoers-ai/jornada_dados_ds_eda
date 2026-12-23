@@ -38,7 +38,7 @@ LIGA_CMD_CONFERIR  := $(DC) exec -T jupyter python scripts/conferir_momento.py
 include liga.mk
 
 .PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter psql sql conferir progresso gabarito refazer testar-trilha \
+        jupyter psql sql conferir progresso refazer testar-trilha \
         cenario dica cenarios testar-cenarios \
         instalar atualizar restaurar-momento conferir-momento liga-momento-instalado \
         testar-docs testar-sem-solucao testar-com-solucao
@@ -119,11 +119,6 @@ progresso:   ## o seu placar: o que ja esta pronto na trilha
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python -m liga.progresso
 
-gabarito:    ## grava a RESPOSTA pronta de uma etapa (make gabarito e=2)
-	@test -n "$(e)" || (echo "uso: make gabarito e=N   (etapa, de 1 a 9)" && exit 1)
-	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python -m liga.gabarito $(e)
-
 refazer:     ## apaga os seus achados de uma etapa para refazer (make refazer e=2)
 	@test -n "$(e)" || (echo "uso: make refazer e=N" && exit 1)
 	@$(NO_JUPYTER) python -m liga.achados limpar $(e)
@@ -172,7 +167,7 @@ testar-com-solucao: subir ## (prova privada) aplica SOLUCOES: etapas e solucoes 
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/das/solucoes" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py
 	@rm -rf saida/solucoes; mkdir -p saida && cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
 

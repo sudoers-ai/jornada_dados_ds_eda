@@ -3,12 +3,11 @@
 A verdade dos dados: o que a analise correta encontra na base loja.
 
 A conferencia (liga/conferir.py) compara a SUA resposta gravada com o que
-estas funcoes calculam da propria base. O gabarito (liga/gabarito.py) grava
-exatamente estes valores. Como a base e deterministica, a resposta certa e
+estas funcoes calculam da propria base. Como a base e deterministica, a resposta certa e
 sempre a mesma - mas ela e CALCULADA dos dados, nunca uma constante solta.
 
 As etapas de decisao (6, 7, 8) nao tem um numero a calcular: a resposta e uma
-decisao de projeto, e o gabarito dela e a lista de referencia aqui embaixo.
+decisao de projeto, e a referencia dela e a lista aqui embaixo.
 """
 from liga.banco import valor
 

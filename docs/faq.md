@@ -39,8 +39,7 @@ célula `registrar(N, ...)` rodou sem erro — é ela que grava a sua resposta.
 **Gravei a resposta e mesmo assim reprova.** O valor que você gravou não bate com o que os
 dados dizem. Refaça o cálculo da etapa. Para recomeçar a etapa do zero: `make refazer e=N`.
 
-**Travei de vez.** `make gabarito e=N` grava a resposta pronta — serve para destravar, mas
-o aprendizado é chegar nela sozinho.
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 **Mudei de máquina / recarreguei: os números vão mudar?** Não. A base é determinística
 (foto fixa em 2026-09-01). `make carregar args=--limpar` sempre reconstrói a mesma base.
